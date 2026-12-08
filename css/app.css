@@ -151,39 +151,26 @@ body.light .weekday { color: #2C3D6E; }
   flex: none;
   border-radius: 50%;
   position: relative;
-  background: #1A1412;
+  background: #120e0c;
   box-shadow: inset 0 0 0 1.5px #C6A15A, 0 0 0 6px rgba(198, 161, 90, 0.12);
   overflow: hidden;
 }
 
-.moon::before,
-.moon::after {
+.moon.photo::before {
   content: "";
   position: absolute;
-  border-radius: 50%;
-}
-
-.moon::before {
   inset: 0;
-  background: radial-gradient(circle at 35% 32%, #FFF8EA, #E4D2A8 62%, #C6A15A);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
-.moon::after {
-  background: #1A1412;
-  width: 100%;
-  height: 100%;
-  top: 0;
-}
-
-.moon.new::before,
-.moon.new::after,
-.moon.full::after { opacity: 0; }
-.moon.wax-crescent::after { left: -62%; }
-.moon.first::after { left: -50%; }
-.moon.wax-gibbous::after { left: -78%; width: 88%; }
-.moon.wan-gibbous::after { left: 90%; width: 88%; }
-.moon.last::after { left: 50%; }
-.moon.wan-crescent::after { left: 62%; }
+.moon.m1::before { background-image: url("../images/moon-1-3.png"); }
+.moon.m4::before { background-image: url("../images/moon-4-6.png"); }
+.moon.m7::before { background-image: url("../images/moon-7-9.png"); }
+.moon.m10::before { background-image: url("../images/moon-10-12.png"); }
+.moon.m13::before { background-image: url("../images/moon-13-full.png"); }
+.moon.wan::before { transform: scaleX(-1); }
 
 .times { flex: 1; display: flex; flex-direction: column; gap: 0.45rem; }
 

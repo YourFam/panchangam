@@ -1,2 +1,4 @@
 node_modules/
 temp/
+# Local Netlify folder
+.netlify

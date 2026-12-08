@@ -1,4 +1,4 @@
-const CACHE = "panchangam-v1";
+const CACHE = "panchangam-v2";
 const ASSETS = [
   "./",
   "./index.html",
@@ -6,7 +6,12 @@ const ASSETS = [
   "./app.js",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
-  "./icons/icon-512.png"
+  "./icons/icon-512.png",
+  "./images/moon-1-3.png",
+  "./images/moon-4-6.png",
+  "./images/moon-7-9.png",
+  "./images/moon-10-12.png",
+  "./images/moon-13-full.png"
 ];
 
 self.addEventListener("install", (event) => {

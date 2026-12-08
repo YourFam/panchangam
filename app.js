@@ -11188,15 +11188,10 @@
     return `${FULL_BEFORE[i]}${AREA[placeId][i]}${FULL_MID[i]}${clock}${FULL_AFTER[i]}${name.trim()}${FULL_TAIL[i]}${gotra.trim()}${FULL_END[i]}`;
   }
   function moonPhase(day) {
-    if (day.n === 15) return day.paksha === "krishna" ? "new" : "full";
-    if (day.paksha === "shukla") {
-      if (day.n <= 5) return "wax-crescent";
-      if (day.n <= 9) return "first";
-      return "wax-gibbous";
-    }
-    if (day.n <= 5) return "wan-gibbous";
-    if (day.n <= 9) return "last";
-    return "wan-crescent";
+    if (day.paksha === "krishna" && day.n === 15) return "new";
+    const shape = day.paksha === "shukla" ? day.n : 15 - day.n;
+    const group = shape <= 3 ? "m1" : shape <= 6 ? "m4" : shape <= 9 ? "m7" : shape <= 12 ? "m10" : "m13";
+    return day.paksha === "krishna" ? `photo ${group} wan` : `photo ${group}`;
   }
 
   // src/app.js
