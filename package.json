@@ -1,0 +1,15 @@
+{
+  "name": "panchangam",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node src/check.js",
+    "build": "esbuild src/app.js --bundle --format=iife --outfile=app.js --platform=browser"
+  },
+  "dependencies": {
+    "@ishubhamx/panchangam-js": "^3.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12"
+  }
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1B1410" id="theme-color">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Panchangam</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="stage">
+    <main class="phone">
+      <header>
+        <select id="place" aria-label="Place">
+          <option value="gurugram">Gurugram</option>
+          <option value="vijayawada">Vijayawada</option>
+          <option value="hyderabad">Hyderabad</option>
+          <option value="tetali">Tetali</option>
+        </select>
+        <div class="toggles">
+          <button type="button" class="icon" id="lipi" aria-label="Telugu script">తె</button>
+          <button type="button" class="icon" id="theme" aria-pressed="false" aria-label="Light theme">☀</button>
+          <button type="button" class="text-btn" id="view-toggle">Year</button>
+        </div>
+      </header>
+
+      <section id="day">
+        <div class="date-nav">
+          <button type="button" class="step" id="prev" aria-label="Previous day">‹</button>
+          <div class="date-block">
+            <button type="button" class="date" id="date"></button>
+            <div class="weekday" id="weekday"></div>
+            <input type="date" id="date-input" class="date-input" tabindex="-1" aria-label="Choose a date">
+          </div>
+          <button type="button" class="step" id="next" aria-label="Next day">›</button>
+        </div>
+        <div class="sky">
+          <div class="moon" id="moon" aria-hidden="true"></div>
+          <div class="times">
+            <div class="time"><i class="sun rise" aria-hidden="true"></i><span id="rise-label"></span><strong id="rise"></strong></div>
+            <div class="time"><i class="sun set" aria-hidden="true"></i><span id="set-label"></span><strong id="set"></strong></div>
+          </div>
+        </div>
+        <ul class="sankalp" id="short"></ul>
+        <div class="observances" id="obs"></div>
+        <p class="status" id="day-status"></p>
+        <div class="who" id="who" hidden>
+          <label>Name <input id="name" autocomplete="name"></label>
+          <label>Gotra <input id="gotra" autocomplete="off"></label>
+        </div>
+        <p class="full" id="full" hidden></p>
+        <button type="button" class="reveal" id="full-btn" aria-expanded="false">Full reading</button>
+      </section>
+
+      <section id="year" hidden>
+        <div class="year-head">
+          <button type="button" class="step" id="year-prev" aria-label="Previous Telugu year">‹</button>
+          <div class="year-name" id="year-name"></div>
+          <button type="button" class="step" id="year-next" aria-label="Next Telugu year">›</button>
+        </div>
+        <p class="year-range" id="year-range"></p>
+        <p class="status" id="year-status"></p>
+        <div class="list" id="list"></div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
