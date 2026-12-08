@@ -99,6 +99,7 @@ function paintDay() {
   const i = lipiIndex();
   $("date").textContent = formatDate(state.iso);
   $("weekday").textContent = WEEKDAYS[day.vara];
+  $("date-input").setAttribute("aria-label", `Choose a date, ${formatDate(state.iso)}`);
   $("date-input").value = state.iso;
   $("date-input").min = WINDOW.min;
   $("date-input").max = WINDOW.max;
@@ -249,10 +250,16 @@ function bind() {
     state.iso = addDays(state.iso, 1);
     render();
   });
-  $("date").addEventListener("click", () => {
+  $("date-input").addEventListener("click", () => {
     const input = $("date-input");
-    if (typeof input.showPicker === "function") input.showPicker();
-    else input.focus();
+    if (typeof input.showPicker !== "function") return;
+    try { input.showPicker(); } catch { /* a tap on the field opens it */ }
+  });
+  $("date-input").addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    if (typeof $("date-input").showPicker !== "function") return;
+    event.preventDefault();
+    try { $("date-input").showPicker(); } catch { /* a tap on the field opens it */ }
   });
   $("date-input").addEventListener("change", () => {
     const value = $("date-input").value;
