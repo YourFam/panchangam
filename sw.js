@@ -1,4 +1,4 @@
-const CACHE = "panchangam-v18";
+const CACHE = "panchangam-v19";
 const ASSETS = [
   "./",
   "./index.html",
