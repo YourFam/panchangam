@@ -12087,12 +12087,13 @@
     $("menu").setAttribute("aria-expanded", menuOpen ? "true" : "false");
     const reading = state.view === "stotras" || state.view === "stotra";
     $("back").hidden = menuOpen || state.view === "day";
-    $("date-nav").hidden = menuOpen || state.view === "year" || reading;
+    $("date-nav").hidden = menuOpen || state.view === "year" || state.view === "developer" || reading;
     $("day").hidden = menuOpen || state.view !== "day";
     $("sankalp").hidden = menuOpen || state.view !== "sankalp";
     $("year").hidden = menuOpen || state.view !== "year";
     $("stotras").hidden = menuOpen || state.view !== "stotras";
     $("stotra").hidden = menuOpen || state.view !== "stotra";
+    $("developer").hidden = menuOpen || state.view !== "developer";
     document.body.classList.toggle("stotra-open", !menuOpen && state.view === "stotra");
     paintUpdate();
   }
@@ -12325,7 +12326,7 @@
     else if (state.view === "sankalp") paintDay();
     else if (state.view === "stotras") paintStotraList();
     else if (state.view === "stotra") paintStotra();
-    else fillDay();
+    else if (state.view === "day") fillDay();
   }
   function stepStotraSize(delta) {
     const next = state.stotraSize + delta;
@@ -12371,7 +12372,7 @@
         if (!response.ok) return;
         const remote = (await response.text()).trim();
         if (!/^[a-f0-9]{16}$/.test(remote)) return;
-        noteUpdate(remote !== "9bf5a72b6247d377");
+        noteUpdate(remote !== "75b9dff8d8646ace");
       } catch {
       }
     })().finally(() => {
@@ -12433,6 +12434,7 @@
     $("go-sankalp").addEventListener("click", () => show("sankalp"));
     $("go-stotras").addEventListener("click", () => show("stotras"));
     $("go-year").addEventListener("click", () => show("year"));
+    $("go-developer").addEventListener("click", () => show("developer"));
     $("stotra-smaller").addEventListener("click", () => stepStotraSize(-1));
     $("stotra-larger").addEventListener("click", () => stepStotraSize(1));
     $("lipi").addEventListener("click", () => {

@@ -422,64 +422,42 @@ body.light .year-name { color: var(--saffron-deep); }
 
 .menu button:disabled { opacity: 0.55; cursor: default; }
 
-.credit {
-  display: grid;
-  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
-  gap: 0.45rem 0.7rem;
-  align-items: center;
-  margin: 0.85rem 0 0;
-  padding: 0.55rem 0.7rem;
-  border: 1px solid var(--line);
-  border-radius: 0.8rem;
-  text-align: left;
-}
+#developer { margin: 1.2rem 0 1.4rem; }
 
-.credit-by {
-  margin: 0;
-  color: var(--soft);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.credit-name {
-  margin: 0.12rem 0 0;
-  color: var(--soft);
-  font-size: 0.86rem;
-  font-weight: 550;
+.dev-name {
+  margin: 0 0 0.85rem;
+  font-size: 1.2rem;
+  font-weight: 450;
   line-height: 1.3;
 }
 
-.credit-links {
+.dev-links {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.05rem;
-  min-width: 0;
-  padding-left: 0.7rem;
-  border-left: 1px solid var(--line);
+  gap: 0.45rem;
 }
 
-.credit a {
+.dev-company {
+  margin-top: 1.15rem;
+  color: var(--soft);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.dev-company p { margin: 0; }
+
+#developer a {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  max-width: 100%;
-  padding: 0.1rem 0;
+  gap: 0.45rem;
   color: var(--soft);
-  font-size: 0.72rem;
-  line-height: 1.25;
+  font-size: 0.95rem;
   text-decoration: none;
 }
 
-.credit .mark {
-  font-size: 0.75rem;
-  line-height: 1;
-  opacity: 0.8;
-}
-
-.credit a:hover,
-.credit a:focus-visible { color: var(--ink); }
+#developer a:hover,
+#developer a:focus-visible { color: var(--ink); }
 
 .menu .switch { display: flex; justify-content: space-between; gap: 0.8rem; align-items: center; }
 .menu .switch strong { font-weight: 650; color: var(--saffron); }
