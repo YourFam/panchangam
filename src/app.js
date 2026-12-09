@@ -71,19 +71,22 @@ function applyChrome() {
   $("lipi-value").textContent = state.lipi === "deva" ? "Devanagari" : "Telugu";
   $("lipi").setAttribute("aria-label", state.lipi === "deva" ? "Lipi, Devanagari. Switch to Telugu." : "Lipi, Telugu. Switch to Devanagari.");
   $("place").value = state.place;
+  applyPanes();
+}
+
+function applyPanes() {
   $("menu-panel").hidden = !menuOpen;
   $("menu").setAttribute("aria-expanded", menuOpen ? "true" : "false");
-  $("back").hidden = state.view === "day";
-  $("date-nav").hidden = state.view === "year";
-  $("day").hidden = state.view !== "day";
-  $("sankalp").hidden = state.view !== "sankalp";
-  $("year").hidden = state.view !== "year";
+  $("back").hidden = menuOpen || state.view === "day";
+  $("date-nav").hidden = menuOpen || state.view === "year";
+  $("day").hidden = menuOpen || state.view !== "day";
+  $("sankalp").hidden = menuOpen || state.view !== "sankalp";
+  $("year").hidden = menuOpen || state.view !== "year";
 }
 
 function setMenu(open) {
   menuOpen = open;
-  $("menu-panel").hidden = !open;
-  $("menu").setAttribute("aria-expanded", open ? "true" : "false");
+  applyPanes();
 }
 
 function show(view) {
