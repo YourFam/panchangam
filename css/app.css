@@ -423,11 +423,15 @@ body.light .year-name { color: var(--saffron-deep); }
 .menu button:disabled { opacity: 0.55; cursor: default; }
 
 .credit {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: 0.45rem 0.7rem;
+  align-items: center;
   margin: 0.85rem 0 0;
-  padding: 0.6rem 0.7rem 0.5rem;
+  padding: 0.55rem 0.7rem;
   border: 1px solid var(--line);
   border-radius: 0.8rem;
-  text-align: center;
+  text-align: left;
 }
 
 .credit-by {
@@ -439,7 +443,7 @@ body.light .year-name { color: var(--saffron-deep); }
 }
 
 .credit-name {
-  margin: 0.1rem 0 0.4rem;
+  margin: 0.12rem 0 0;
   color: var(--soft);
   font-size: 0.86rem;
   font-weight: 550;
@@ -449,17 +453,22 @@ body.light .year-name { color: var(--saffron-deep); }
 .credit-links {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.05rem;
+  min-width: 0;
+  padding-left: 0.7rem;
+  border-left: 1px solid var(--line);
 }
 
 .credit a {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.12rem 0.15rem;
+  max-width: 100%;
+  padding: 0.1rem 0;
   color: var(--soft);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
+  line-height: 1.25;
   text-decoration: none;
 }
 

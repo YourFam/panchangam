@@ -12371,7 +12371,7 @@
         if (!response.ok) return;
         const remote = (await response.text()).trim();
         if (!/^[a-f0-9]{16}$/.test(remote)) return;
-        noteUpdate(remote !== "ac8a17d4f5ff0f60");
+        noteUpdate(remote !== "9bf5a72b6247d377");
       } catch {
       }
     })().finally(() => {
