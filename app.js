@@ -11880,6 +11880,12 @@
     stotraSize: 0
   };
   var menuOpen = false;
+  var bannerDue = false;
+  var updateWaiting = false;
+  var updateCheck = null;
+  var UPDATE_KEY = "panchangam-update-pending";
+  var UPDATE_TIP = "An update is waiting.";
+  var UPDATE_FAIL = "Could not load the latest copy.";
   var dayToken = 0;
   var yearToken = 0;
   var shown = null;
@@ -11937,6 +11943,7 @@
     $("stotras").hidden = menuOpen || state.view !== "stotras";
     $("stotra").hidden = menuOpen || state.view !== "stotra";
     document.body.classList.toggle("stotra-open", !menuOpen && state.view === "stotra");
+    paintUpdate();
   }
   function setMenu(open) {
     menuOpen = open;
@@ -12169,6 +12176,51 @@
     writeStore();
     applyStotraSize();
   }
+  function readUpdatePending() {
+    try {
+      return localStorage.getItem(UPDATE_KEY) === "1";
+    } catch {
+      return false;
+    }
+  }
+  function writeUpdatePending(pending) {
+    try {
+      if (pending) localStorage.setItem(UPDATE_KEY, "1");
+      else localStorage.removeItem(UPDATE_KEY);
+    } catch {
+    }
+  }
+  function paintUpdate() {
+    $("update-dot").hidden = !updateWaiting;
+    $("menu").setAttribute("aria-label", updateWaiting ? "Menu. An update is waiting." : "Menu");
+    const status = $("reload-status");
+    if (status.textContent !== UPDATE_FAIL) status.textContent = updateWaiting ? UPDATE_TIP : "";
+    $("update-banner").hidden = !(bannerDue && updateWaiting && !menuOpen && state.view === "day");
+  }
+  function noteUpdate(waiting) {
+    updateWaiting = waiting;
+    writeUpdatePending(waiting);
+    if (!waiting) bannerDue = false;
+    paintUpdate();
+  }
+  function checkForUpdate() {
+    if (updateCheck) return updateCheck;
+    updateCheck = (async () => {
+      try {
+        const probe = new URL("build.txt", location.href);
+        probe.searchParams.set("fresh", String(Date.now()));
+        const response = await fetch(probe.href, { cache: "reload" });
+        if (!response.ok) return;
+        const remote = (await response.text()).trim();
+        if (!/^[a-f0-9]{16}$/.test(remote)) return;
+        noteUpdate(remote !== "67de19ce5c37a4ac");
+      } catch {
+      }
+    })().finally(() => {
+      updateCheck = null;
+    });
+    return updateCheck;
+  }
   function dropFreshQuery() {
     const url = new URL(location.href);
     if (!url.searchParams.has("fresh")) return;
@@ -12188,7 +12240,7 @@
       if (!response.ok || !html.includes("<title>Panchangam</title>")) throw new Error("stale");
     } catch {
       button.disabled = false;
-      $("reload-status").textContent = "Could not load the latest copy.";
+      $("reload-status").textContent = UPDATE_FAIL;
       return;
     }
     try {
@@ -12206,6 +12258,7 @@
       }));
     } catch {
     }
+    writeUpdatePending(false);
     const next = new URL(location.href);
     next.searchParams.set("fresh", String(Date.now()));
     location.replace(next.href);
@@ -12285,6 +12338,8 @@
     });
   }
   readStore();
+  bannerDue = readUpdatePending();
+  updateWaiting = bannerDue;
   dropFreshQuery();
   history.replaceState({ view: "day", stotra: state.stotra }, "");
   window.addEventListener("popstate", (event) => {
@@ -12299,6 +12354,10 @@
     navigator.serviceWorker.register("./sw.js").catch(() => {
     });
   }
+  checkForUpdate();
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") checkForUpdate();
+  });
 })();
 /*! Bundled license information:
 

@@ -95,6 +95,18 @@ select {
 .icon { display: inline-flex; align-items: center; justify-content: center; font-size: 1.45rem; }
 .icon svg { width: 1.2rem; height: 1.2rem; display: block; }
 
+#menu { position: relative; }
+.update-dot {
+  position: absolute;
+  top: 0.28rem;
+  right: 0.32rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--saffron);
+  box-shadow: 0 0 0 2px var(--raised);
+}
+
 .icon[aria-pressed="true"] {
   background: var(--saffron);
   color: var(--pill-ink);
@@ -118,6 +130,18 @@ select {
 }
 
 .date-nav .step { padding: 0.38rem; }
+
+.update-banner {
+  margin: 0.85rem 0 0;
+  padding: 0.55rem 0.75rem;
+  text-align: center;
+  color: var(--saffron);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
 
 .step svg { width: 100%; height: 100%; display: block; }
 

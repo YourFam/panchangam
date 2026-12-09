@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "check": "node src/check.js",
-    "build": "esbuild src/app.js --bundle --format=iife --outfile=app.js --platform=browser"
+    "build": "node src/stamp.js"
   },
   "dependencies": {
     "@ishubhamx/panchangam-js": "^3.0.0"

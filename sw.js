@@ -1,9 +1,10 @@
-const CACHE = "panchangam-v15";
+const CACHE = "panchangam-v16";
 const ASSETS = [
   "./",
   "./index.html",
   "./css/app.css",
   "./app.js",
+  "./build.txt",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

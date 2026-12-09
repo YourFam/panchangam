@@ -25,6 +25,13 @@ const state = {
 };
 
 let menuOpen = false;
+let bannerDue = false;
+let updateWaiting = false;
+let updateCheck = null;
+
+const UPDATE_KEY = "panchangam-update-pending";
+const UPDATE_TIP = "An update is waiting.";
+const UPDATE_FAIL = "Could not load the latest copy.";
 
 let dayToken = 0;
 let yearToken = 0;
@@ -93,6 +100,7 @@ function applyPanes() {
   $("stotras").hidden = menuOpen || state.view !== "stotras";
   $("stotra").hidden = menuOpen || state.view !== "stotra";
   document.body.classList.toggle("stotra-open", !menuOpen && state.view === "stotra");
+  paintUpdate();
 }
 
 function setMenu(open) {
@@ -343,6 +351,59 @@ function stepStotraSize(delta) {
   applyStotraSize();
 }
 
+function readUpdatePending() {
+  try {
+    return localStorage.getItem(UPDATE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function writeUpdatePending(pending) {
+  try {
+    if (pending) localStorage.setItem(UPDATE_KEY, "1");
+    else localStorage.removeItem(UPDATE_KEY);
+  } catch {
+    /* The reading still works when storage is blocked. */
+  }
+}
+
+function paintUpdate() {
+  $("update-dot").hidden = !updateWaiting;
+  $("menu").setAttribute("aria-label", updateWaiting ? "Menu. An update is waiting." : "Menu");
+  const status = $("reload-status");
+  if (status.textContent !== UPDATE_FAIL) status.textContent = updateWaiting ? UPDATE_TIP : "";
+  $("update-banner").hidden = !(bannerDue && updateWaiting && !menuOpen && state.view === "day");
+}
+
+function noteUpdate(waiting) {
+  updateWaiting = waiting;
+  writeUpdatePending(waiting);
+  if (!waiting) bannerDue = false;
+  paintUpdate();
+}
+
+function checkForUpdate() {
+  if (updateCheck) return updateCheck;
+  updateCheck = (async () => {
+    try {
+      // A new query is not the saved copy. The check only looks.
+      const probe = new URL("build.txt", location.href);
+      probe.searchParams.set("fresh", String(Date.now()));
+      const response = await fetch(probe.href, { cache: "reload" });
+      if (!response.ok) return;
+      const remote = (await response.text()).trim();
+      if (!/^[a-f0-9]{16}$/.test(remote)) return;
+      noteUpdate(remote !== BUILD_ID);
+    } catch {
+      /* Offline keeps a notice that was already saved. */
+    }
+  })().finally(() => {
+    updateCheck = null;
+  });
+  return updateCheck;
+}
+
 function dropFreshQuery() {
   const url = new URL(location.href);
   if (!url.searchParams.has("fresh")) return;
@@ -364,7 +425,7 @@ async function reloadLatest() {
     if (!response.ok || !html.includes("<title>Panchangam</title>")) throw new Error("stale");
   } catch {
     button.disabled = false;
-    $("reload-status").textContent = "Could not load the latest copy.";
+    $("reload-status").textContent = UPDATE_FAIL;
     return;
   }
   try {
@@ -383,6 +444,7 @@ async function reloadLatest() {
   } catch {
     // The latest page was already reached. Reload onto it even if a cache delete fails.
   }
+  writeUpdatePending(false);
   const next = new URL(location.href);
   next.searchParams.set("fresh", String(Date.now()));
   location.replace(next.href);
@@ -456,6 +518,8 @@ function bind() {
 }
 
 readStore();
+bannerDue = readUpdatePending();
+updateWaiting = bannerDue;
 dropFreshQuery();
 history.replaceState({ view: "day", stotra: state.stotra }, "");
 window.addEventListener("popstate", (event) => {
@@ -470,3 +534,8 @@ render();
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
+
+checkForUpdate();
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") checkForUpdate();
+});
