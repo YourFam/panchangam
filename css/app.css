@@ -308,6 +308,7 @@ body.light .weekday { color: #2C3D6E; }
 .sloka-meaning {
   margin: 0.45rem 0 0;
   color: var(--soft);
+  font-family: Georgia, "Palatino Linotype", "Times New Roman", serif;
   font-size: 0.95rem;
   line-height: 1.45;
 }
