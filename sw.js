@@ -1,4 +1,4 @@
-const CACHE = "panchangam-v14";
+const CACHE = "panchangam-v15";
 const ASSETS = [
   "./",
   "./index.html",
@@ -28,6 +28,11 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const url = new URL(event.request.url);
+  if (url.searchParams.has("fresh")) {
+    event.respondWith(fetch(event.request, { cache: "reload" }));
+    return;
+  }
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const hit = await cache.match(event.request);

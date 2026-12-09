@@ -12169,6 +12169,47 @@
     writeStore();
     applyStotraSize();
   }
+  function dropFreshQuery() {
+    const url = new URL(location.href);
+    if (!url.searchParams.has("fresh")) return;
+    url.searchParams.delete("fresh");
+    history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+  }
+  async function reloadLatest() {
+    const button = $("reload-latest");
+    if (button.disabled) return;
+    button.disabled = true;
+    $("reload-status").textContent = "";
+    const probe = new URL(location.href);
+    probe.searchParams.set("fresh", String(Date.now()));
+    try {
+      const response = await fetch(probe.href, { cache: "reload" });
+      const html = await response.text();
+      if (!response.ok || !html.includes("<title>Panchangam</title>")) throw new Error("stale");
+    } catch {
+      button.disabled = false;
+      $("reload-status").textContent = "Could not load the latest copy.";
+      return;
+    }
+    try {
+      if ("caches" in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((key) => caches.delete(key)));
+      }
+      if ("serviceWorker" in navigator) {
+        const registrations = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(registrations.map((registration) => registration.unregister()));
+      }
+      await Promise.all(["app.js", "css/app.css"].map(async (path) => {
+        const asset = await fetch(new URL(path, location.href), { cache: "reload" });
+        if (asset.ok) await asset.arrayBuffer();
+      }));
+    } catch {
+    }
+    const next = new URL(location.href);
+    next.searchParams.set("fresh", String(Date.now()));
+    location.replace(next.href);
+  }
   function bind() {
     $("place").addEventListener("change", () => {
       if (!PLACES[$("place").value]) return;
@@ -12192,6 +12233,9 @@
       state.theme = state.theme === "dark" ? "light" : "dark";
       writeStore();
       applyChrome();
+    });
+    $("reload-latest").addEventListener("click", () => {
+      reloadLatest();
     });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") setMenu(false);
@@ -12241,6 +12285,7 @@
     });
   }
   readStore();
+  dropFreshQuery();
   history.replaceState({ view: "day", stotra: state.stotra }, "");
   window.addEventListener("popstate", (event) => {
     state.view = event.state?.view || "day";
