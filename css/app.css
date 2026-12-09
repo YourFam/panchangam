@@ -394,6 +394,16 @@ body.light .year-name { color: var(--saffron-deep); }
 
 .menu button:disabled { opacity: 0.55; cursor: default; }
 
+.credit {
+  margin: 0.85rem 0 0;
+  text-align: center;
+  color: var(--soft);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.credit a { color: inherit; }
+
 .menu .switch { display: flex; justify-content: space-between; gap: 0.8rem; align-items: center; }
 .menu .switch strong { font-weight: 650; color: var(--saffron); }
 body.light .menu .switch strong { color: var(--saffron-deep); }
