@@ -253,12 +253,12 @@ body.light .weekday { color: #2C3D6E; }
   background: var(--saffron);
 }
 
-.sankalp li.tithi {
-  font-weight: 600;
-  color: var(--saffron);
+.sankalp .tithi-note {
+  font-size: 0.75em;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--soft);
 }
-
-body.light .sankalp li.tithi { color: var(--saffron-deep); }
 
 .observances, .list { display: flex; flex-direction: column; gap: 0.65rem; }
 

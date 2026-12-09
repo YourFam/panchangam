@@ -117,9 +117,11 @@ function paintSpeech() {
   lines.forEach((line, index) => {
     const item = document.createElement("li");
     if (index === 5) {
-      item.className = "tithi";
       const name = line.replace(/ (తిథౌ|तिथौ)$/, "");
-      item.textContent = `${name} ${tithiNote(tithiEndMs(state.place, day))}`;
+      const note = document.createElement("span");
+      note.className = "tithi-note";
+      note.textContent = tithiNote(tithiEndMs(state.place, day));
+      item.append(name, " ", note);
     } else {
       item.textContent = line;
     }
