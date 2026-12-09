@@ -423,14 +423,71 @@ body.light .year-name { color: var(--saffron-deep); }
 .menu button:disabled { opacity: 0.55; cursor: default; }
 
 .credit {
-  margin: 0.85rem 0 0;
+  margin: 1.05rem 0 0;
+  padding: 0.85rem 0.8rem 0.75rem;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(228, 137, 44, 0.14), transparent 58%),
+    var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 0.95rem;
   text-align: center;
-  color: var(--soft);
-  font-size: 0.85rem;
-  line-height: 1.45;
 }
 
-.credit a { color: inherit; }
+.credit-by {
+  margin: 0;
+  color: var(--brass);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.credit-name {
+  margin: 0.2rem 0 0.7rem;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.credit-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.credit a {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.45rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.88rem;
+  text-decoration: none;
+  text-align: left;
+}
+
+.credit .mark {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  line-height: 1;
+  flex: none;
+}
+
+.credit-mail .mark { background: rgba(198, 161, 90, 0.22); }
+.credit-site .mark { background: rgba(228, 137, 44, 0.22); }
+.credit-site { color: var(--saffron); }
+body.light .credit-site { color: var(--saffron-deep); }
+
+.credit a:hover,
+.credit a:focus-visible { border-color: var(--brass); }
 
 .menu .switch { display: flex; justify-content: space-between; gap: 0.8rem; align-items: center; }
 .menu .switch strong { font-weight: 650; color: var(--saffron); }
