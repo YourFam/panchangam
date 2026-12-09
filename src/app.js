@@ -1,4 +1,5 @@
 import { STOTRAS } from "./stotras.js";
+import { slokaFor, toTelugu } from "./slokas.js";
 import { PLACES, TYPES, WEEKDAYS } from "./words.js";
 import {
   prepare, speech, fullText, moonPhase, formatDate, formatClock, loadYear,
@@ -224,8 +225,16 @@ function paintDay() {
   const brahma = brahmaMuhurta(day.sunrise, getDay(state.place, addDays(state.iso, -1)).sunset);
   $("brahma").textContent = `${formatClock(brahma.start)} – ${formatClock(brahma.end)}`;
   paintSpeech();
+  paintSloka();
   $("obs").replaceChildren();
   $("day-status").textContent = state.view === "day" ? "Reading this year…" : "";
+}
+
+function paintSloka() {
+  const sloka = slokaFor(state.iso);
+  $("sloka-line").textContent = state.lipi === "te" ? toTelugu(sloka.verse) : sloka.verse;
+  $("sloka-meaning").textContent = sloka.meaning;
+  $("sloka-source").textContent = sloka.ref;
 }
 
 function paintRows(target, rows, withWhen) {

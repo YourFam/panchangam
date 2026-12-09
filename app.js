@@ -10935,6 +10935,157 @@
     }
   ];
 
+  // src/slokas.js
+  var VOWELS = {
+    "\u0905": "\u0C05",
+    "\u0906": "\u0C06",
+    "\u0907": "\u0C07",
+    "\u0908": "\u0C08",
+    "\u0909": "\u0C09",
+    "\u090A": "\u0C0A",
+    "\u090B": "\u0C0B",
+    "\u0960": "\u0C60",
+    "\u090C": "\u0C0C",
+    "\u0961": "\u0C61",
+    "\u090F": "\u0C0F",
+    "\u0910": "\u0C10",
+    "\u0913": "\u0C13",
+    "\u0914": "\u0C14"
+  };
+  var MARKS = {
+    "\u093E": "\u0C3E",
+    "\u093F": "\u0C3F",
+    "\u0940": "\u0C40",
+    "\u0941": "\u0C41",
+    "\u0942": "\u0C42",
+    "\u0943": "\u0C43",
+    "\u0944": "\u0C44",
+    "\u0962": "\u0C62",
+    "\u0963": "\u0C63",
+    "\u0947": "\u0C47",
+    "\u0948": "\u0C48",
+    "\u094B": "\u0C4B",
+    "\u094C": "\u0C4C",
+    "\u0902": "\u0C02",
+    "\u0903": "\u0C03",
+    "\u0901": "\u0C01"
+  };
+  var CONS = {
+    "\u0915": "\u0C15",
+    "\u0916": "\u0C16",
+    "\u0917": "\u0C17",
+    "\u0918": "\u0C18",
+    "\u0919": "\u0C19",
+    "\u091A": "\u0C1A",
+    "\u091B": "\u0C1B",
+    "\u091C": "\u0C1C",
+    "\u091D": "\u0C1D",
+    "\u091E": "\u0C1E",
+    "\u091F": "\u0C1F",
+    "\u0920": "\u0C20",
+    "\u0921": "\u0C21",
+    "\u0922": "\u0C22",
+    "\u0923": "\u0C23",
+    "\u0924": "\u0C24",
+    "\u0925": "\u0C25",
+    "\u0926": "\u0C26",
+    "\u0927": "\u0C27",
+    "\u0928": "\u0C28",
+    "\u092A": "\u0C2A",
+    "\u092B": "\u0C2B",
+    "\u092C": "\u0C2C",
+    "\u092D": "\u0C2D",
+    "\u092E": "\u0C2E",
+    "\u092F": "\u0C2F",
+    "\u0930": "\u0C30",
+    "\u0932": "\u0C32",
+    "\u0935": "\u0C35",
+    "\u0936": "\u0C36",
+    "\u0937": "\u0C37",
+    "\u0938": "\u0C38",
+    "\u0939": "\u0C39",
+    "\u0933": "\u0C33"
+  };
+  function toTelugu(text) {
+    let out = "";
+    const chars = [...text];
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i];
+      if (VOWELS[ch]) out += VOWELS[ch];
+      else if (MARKS[ch]) out += MARKS[ch];
+      else if (ch === "\u093D") out += "\u0C3D";
+      else if (CONS[ch]) {
+        out += CONS[ch];
+        if (chars[i + 1] === "\u094D") {
+          out += "\u0C4D";
+          i += 1;
+        }
+      } else out += ch;
+    }
+    return out;
+  }
+  var SLOKAS = [
+    {
+      ref: "Bhagavad Gita 6.5",
+      verse: "\u0909\u0926\u094D\u0927\u0930\u0947\u0926\u093E\u0924\u094D\u092E\u0928\u093E\u0924\u094D\u092E\u093E\u0928\u0902 \u0928\u093E\u0924\u094D\u092E\u093E\u0928\u092E\u0935\u0938\u093E\u0926\u092F\u0947\u0924\u094D \u0964\n\u0906\u0924\u094D\u092E\u0948\u0935 \u0939\u094D\u092F\u093E\u0924\u094D\u092E\u0928\u094B \u092C\u0928\u094D\u0927\u0941\u0930\u093E\u0924\u094D\u092E\u0948\u0935 \u0930\u093F\u092A\u0941\u0930\u093E\u0924\u094D\u092E\u0928\u0903 \u0965",
+      meaning: "Lift yourself by yourself. Do not let yourself sink. You alone are your friend, and you alone are your enemy."
+    },
+    {
+      ref: "Bhagavad Gita 6.6",
+      verse: "\u092C\u0928\u094D\u0927\u0941\u0930\u093E\u0924\u094D\u092E\u093E\u0924\u094D\u092E\u0928\u0938\u094D\u0924\u0938\u094D\u092F \u092F\u0947\u0928\u093E\u0924\u094D\u092E\u0948\u0935\u093E\u0924\u094D\u092E\u0928\u093E \u091C\u093F\u0924\u0903 \u0964\n\u0905\u0928\u093E\u0924\u094D\u092E\u0928\u0938\u094D\u0924\u0941 \u0936\u0924\u094D\u0930\u0941\u0924\u094D\u0935\u0947 \u0935\u0930\u094D\u0924\u0947\u0924\u093E\u0924\u094D\u092E\u0948\u0935 \u0936\u0924\u094D\u0930\u0941\u0935\u0924\u094D \u0965",
+      meaning: "The self is a friend to the one who has mastered himself. For the one who has not, the self stands as an enemy."
+    },
+    {
+      ref: "Bhagavad Gita 6.26",
+      verse: "\u092F\u0924\u094B \u092F\u0924\u094B \u0928\u093F\u0936\u094D\u091A\u0930\u0924\u093F \u092E\u0928\u0936\u094D\u091A\u091E\u094D\u091A\u0932\u092E\u0938\u094D\u0925\u093F\u0930\u092E\u094D \u0964\n\u0924\u0924\u0938\u094D\u0924\u0924\u094B \u0928\u093F\u092F\u092E\u094D\u092F\u0948\u0924\u0926\u093E\u0924\u094D\u092E\u0928\u094D\u092F\u0947\u0935 \u0935\u0936\u0902 \u0928\u092F\u0947\u0924\u094D \u0965",
+      meaning: "Wherever the restless, unsteady mind runs, draw it back from there and bring it under your own sway."
+    },
+    {
+      ref: "Bhagavad Gita 2.3",
+      verse: "\u0915\u094D\u0932\u0948\u092C\u094D\u092F\u0902 \u092E\u093E \u0938\u094D\u092E \u0917\u092E\u0903 \u092A\u093E\u0930\u094D\u0925 \u0928\u0948\u0924\u0924\u094D\u0924\u094D\u0935\u092F\u094D\u092F\u0941\u092A\u092A\u0926\u094D\u092F\u0924\u0947 \u0964\n\u0915\u094D\u0937\u0941\u0926\u094D\u0930\u0902 \u0939\u0943\u0926\u092F\u0926\u094C\u0930\u094D\u092C\u0932\u094D\u092F\u0902 \u0924\u094D\u092F\u0915\u094D\u0924\u094D\u0935\u094B\u0924\u094D\u0924\u093F\u0937\u094D\u0920 \u092A\u0930\u0928\u094D\u0924\u092A \u0965",
+      meaning: "Do not give way to weakness, Arjuna. It does not suit you. Cast off this small faintness of heart and stand up."
+    },
+    {
+      ref: "Bhagavad Gita 2.50",
+      verse: "\u092C\u0941\u0926\u094D\u0927\u093F\u092F\u0941\u0915\u094D\u0924\u094B \u091C\u0939\u093E\u0924\u0940\u0939 \u0909\u092D\u0947 \u0938\u0941\u0915\u0943\u0924\u0926\u0941\u0937\u094D\u0915\u0943\u0924\u0947 \u0964\n\u0924\u0938\u094D\u092E\u093E\u0926\u094D\u092F\u094B\u0917\u093E\u092F \u092F\u0941\u091C\u094D\u092F\u0938\u094D\u0935 \u092F\u094B\u0917\u0903 \u0915\u0930\u094D\u092E\u0938\u0941 \u0915\u094C\u0936\u0932\u092E\u094D \u0965",
+      meaning: "The person of steady mind leaves both good deeds and bad deeds behind. Set yourself to yoga. Yoga is skill in the work."
+    },
+    {
+      ref: "Bhagavad Gita 3.4",
+      verse: "\u0928 \u0915\u0930\u094D\u092E\u0923\u093E\u092E\u0928\u093E\u0930\u092E\u094D\u092D\u093E\u0928\u094D\u0928\u0948\u0937\u094D\u0915\u0930\u094D\u092E\u094D\u092F\u0902 \u092A\u0941\u0930\u0941\u0937\u094B\u093D\u0936\u094D\u0928\u0941\u0924\u0947 \u0964\n\u0928 \u091A \u0938\u0902\u0928\u094D\u092F\u0938\u0928\u093E\u0926\u0947\u0935 \u0938\u093F\u0926\u094D\u0927\u093F\u0902 \u0938\u092E\u0927\u093F\u0917\u091A\u094D\u091B\u0924\u093F \u0965",
+      meaning: "A person does not reach freedom by refusing to begin the work, nor does he reach perfection by renunciation alone."
+    },
+    {
+      ref: "Bhagavad Gita 3.8",
+      verse: "\u0928\u093F\u092F\u0924\u0902 \u0915\u0941\u0930\u0941 \u0915\u0930\u094D\u092E \u0924\u094D\u0935\u0902 \u0915\u0930\u094D\u092E \u091C\u094D\u092F\u093E\u092F\u094B \u0939\u094D\u092F\u0915\u0930\u094D\u092E\u0923\u0903 \u0964\n\u0936\u0930\u0940\u0930\u092F\u093E\u0924\u094D\u0930\u093E\u092A\u093F \u091A \u0924\u0947 \u0928 \u092A\u094D\u0930\u0938\u093F\u0926\u094D\u0927\u094D\u092F\u0947\u0926\u0915\u0930\u094D\u092E\u0923\u0903 \u0965",
+      meaning: "Do the work that is yours. Action is better than doing nothing. Even the keeping of the body fails without work."
+    },
+    {
+      ref: "Bhagavad Gita 3.7",
+      verse: "\u092F\u0938\u094D\u0924\u094D\u0935\u093F\u0928\u094D\u0926\u094D\u0930\u093F\u092F\u093E\u0923\u093F \u092E\u0928\u0938\u093E \u0928\u093F\u092F\u092E\u094D\u092F\u093E\u0930\u092D\u0924\u0947\u093D\u0930\u094D\u091C\u0941\u0928 \u0964\n\u0915\u0930\u094D\u092E\u0947\u0928\u094D\u0926\u094D\u0930\u093F\u092F\u0948\u0903 \u0915\u0930\u094D\u092E\u092F\u094B\u0917\u092E\u0938\u0915\u094D\u0924\u0903 \u0938 \u0935\u093F\u0936\u093F\u0937\u094D\u092F\u0924\u0947 \u0965",
+      meaning: "He who holds the senses with the mind and sets the organs of action to their work, without clinging, excels."
+    },
+    {
+      ref: "Bhagavad Gita 3.20",
+      verse: "\u0915\u0930\u094D\u092E\u0923\u0948\u0935 \u0939\u093F \u0938\u0902\u0938\u093F\u0926\u094D\u0927\u093F\u092E\u093E\u0938\u094D\u0925\u093F\u0924\u093E \u091C\u0928\u0915\u093E\u0926\u092F\u0903 \u0964\n\u0932\u094B\u0915\u0938\u0919\u094D\u0917\u094D\u0930\u0939\u092E\u0947\u0935\u093E\u092A\u093F \u0938\u092E\u094D\u092A\u0936\u094D\u092F\u0928\u094D\u0915\u0930\u094D\u0924\u0941\u092E\u0930\u094D\u0939\u0938\u093F \u0965",
+      meaning: "Janaka and others reached perfection by work alone. You too should act, seeing that the work holds the world together."
+    },
+    {
+      ref: "Bhagavad Gita 3.35",
+      verse: "\u0936\u094D\u0930\u0947\u092F\u093E\u0928\u094D\u0938\u094D\u0935\u0927\u0930\u094D\u092E\u094B \u0935\u093F\u0917\u0941\u0923\u0903 \u092A\u0930\u0927\u0930\u094D\u092E\u093E\u0924\u094D\u0938\u094D\u0935\u0928\u0941\u0937\u094D\u0920\u093F\u0924\u093E\u0924\u094D \u0964\n\u0938\u094D\u0935\u0927\u0930\u094D\u092E\u0947 \u0928\u093F\u0927\u0928\u0902 \u0936\u094D\u0930\u0947\u092F\u0903 \u092A\u0930\u0927\u0930\u094D\u092E\u094B \u092D\u092F\u093E\u0935\u0939\u0903 \u0965",
+      meaning: "Better your own duty, done poorly, than another\u2019s duty done well. Death in your own duty is better. Another\u2019s duty brings danger."
+    },
+    {
+      ref: "Bhagavad Gita 18.46",
+      verse: "\u092F\u0924\u0903 \u092A\u094D\u0930\u0935\u0943\u0924\u094D\u0924\u093F\u0930\u094D\u092D\u0942\u0924\u093E\u0928\u093E\u0902 \u092F\u0947\u0928 \u0938\u0930\u094D\u0935\u092E\u093F\u0926\u0902 \u0924\u0924\u092E\u094D \u0964\n\u0938\u094D\u0935\u0915\u0930\u094D\u092E\u0923\u093E \u0924\u092E\u092D\u094D\u092F\u0930\u094D\u091A\u094D\u092F \u0938\u093F\u0926\u094D\u0927\u093F\u0902 \u0935\u093F\u0928\u094D\u0926\u0924\u093F \u092E\u093E\u0928\u0935\u0903 \u0965",
+      meaning: "Worship, through your own work, the one from whom all beings come and by whom all this is spread. That is how a person reaches perfection."
+    }
+  ];
+  function slokaFor(iso) {
+    const [, month, date] = iso.split("-").map(Number);
+    return SLOKAS[((month - 1) * 31 + (date - 1)) % SLOKAS.length];
+  }
+
   // src/words.js
   var SAMVATSARA = [
     ["\u092A\u094D\u0930\u092D\u0935", "\u0C2A\u0C4D\u0C30\u0C2D\u0C35"],
@@ -12056,8 +12207,15 @@
     const brahma = brahmaMuhurta(day.sunrise, getDay(state.place, addDays(state.iso, -1)).sunset);
     $("brahma").textContent = `${formatClock(brahma.start)} \u2013 ${formatClock(brahma.end)}`;
     paintSpeech();
+    paintSloka();
     $("obs").replaceChildren();
     $("day-status").textContent = state.view === "day" ? "Reading this year\u2026" : "";
+  }
+  function paintSloka() {
+    const sloka = slokaFor(state.iso);
+    $("sloka-line").textContent = state.lipi === "te" ? toTelugu(sloka.verse) : sloka.verse;
+    $("sloka-meaning").textContent = sloka.meaning;
+    $("sloka-source").textContent = sloka.ref;
   }
   function paintRows(target, rows, withWhen) {
     target.replaceChildren();
@@ -12213,7 +12371,7 @@
         if (!response.ok) return;
         const remote = (await response.text()).trim();
         if (!/^[a-f0-9]{16}$/.test(remote)) return;
-        noteUpdate(remote !== "fa06462ade3bf225");
+        noteUpdate(remote !== "5ab3f17af7f7ba41");
       } catch {
       }
     })().finally(() => {

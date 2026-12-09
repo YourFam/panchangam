@@ -291,6 +291,33 @@ body.light .weekday { color: #2C3D6E; }
 
 .observances, .list { display: flex; flex-direction: column; gap: 0.65rem; }
 
+.sloka {
+  margin: 1.15rem 0 0.15rem;
+  padding: 0.95rem 0.2rem 0;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.sloka-line {
+  margin: 0;
+  white-space: pre-line;
+  font-size: 1.12rem;
+  line-height: 1.75;
+}
+
+.sloka-meaning {
+  margin: 0.45rem 0 0;
+  color: var(--soft);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.sloka-source {
+  margin: 0.4rem 0 0;
+  color: var(--brass);
+  font-size: 0.8rem;
+}
+
 .list {
   position: relative;
   max-height: calc(100dvh - 16rem);
