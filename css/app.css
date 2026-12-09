@@ -240,6 +240,7 @@ body.light .weekday { color: #2C3D6E; }
 .observances, .list { display: flex; flex-direction: column; gap: 0.65rem; }
 
 .list {
+  position: relative;
   max-height: calc(100dvh - 16rem);
   overflow: auto;
   padding-bottom: 0.3rem;

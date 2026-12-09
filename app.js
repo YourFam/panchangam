@@ -11296,7 +11296,10 @@
     for (const row of rows) {
       const node = document.createElement(withWhen ? "button" : "article");
       node.className = `card ${row.type}`;
-      if (withWhen) node.type = "button";
+      if (withWhen) {
+        node.type = "button";
+        node.dataset.iso = row.iso;
+      }
       const grid = document.createElement("div");
       grid.className = "card-grid";
       const kind = document.createElement("div");
@@ -11364,6 +11367,7 @@
     $("year-name").textContent = "\u2026";
     $("year-range").textContent = "";
     $("list").replaceChildren();
+    $("list").scrollTop = 0;
     $("year-status").textContent = "Reading this year\u2026";
     try {
       const bundle = await loadYear(place, greg, TODAY, (done, total) => {
@@ -11374,12 +11378,20 @@
       $("year-name").textContent = bundle.meta.name[lipiIndex()];
       $("year-range").textContent = `${formatDate(bundle.meta.start)} \u2013 ${formatDate(addDays(bundle.meta.end, -1))}`;
       paintRows($("list"), bundle.rows, true);
+      scrollYearToToday();
       $("year-status").textContent = "";
     } catch (error) {
       if (token !== yearToken) return;
       $("year-status").textContent = "This year could not be read.";
       console.error(error);
     }
+  }
+  function scrollYearToToday() {
+    const list = $("list");
+    if (state.yearOffset !== 0) return;
+    const rows = [...list.children];
+    const target = rows.find((row) => row.dataset.iso >= TODAY) || rows.at(-1);
+    if (target) list.scrollTop = target.offsetTop;
   }
   function render() {
     applyChrome();
