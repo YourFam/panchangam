@@ -1,3 +1,4 @@
+import { STOTRAS } from "./stotras.js";
 import { PLACES, TYPES, WEEKDAYS } from "./words.js";
 import {
   prepare, speech, fullText, moonPhase, formatDate, formatClock, loadYear,
@@ -18,7 +19,9 @@ const state = {
   lipi: "deva",
   theme: "dark",
   view: "day",
-  yearOffset: 0
+  yearOffset: 0,
+  stotra: "aditya",
+  stotraSize: 0
 };
 
 let menuOpen = false;
@@ -33,8 +36,10 @@ function readStore() {
   try {
     const theme = localStorage.getItem("panchangam-theme");
     const lipi = localStorage.getItem("panchangam-lipi");
+    const size = localStorage.getItem("panchangam-stotra-size");
     if (theme === "light" || theme === "dark") state.theme = theme;
     if (lipi === "te" || lipi === "deva") state.lipi = lipi;
+    if (["-2", "-1", "0", "1", "2"].includes(size)) state.stotraSize = Number(size);
   } catch {
     /* The page still works when storage is blocked. */
   }
@@ -44,6 +49,7 @@ function writeStore() {
   try {
     localStorage.setItem("panchangam-theme", state.theme);
     localStorage.setItem("panchangam-lipi", state.lipi);
+    localStorage.setItem("panchangam-stotra-size", String(state.stotraSize));
   } catch {
     /* Ignore a blocked store. The reading itself does not depend on it. */
   }
@@ -71,17 +77,22 @@ function applyChrome() {
   $("lipi-value").textContent = state.lipi === "deva" ? "Devanagari" : "Telugu";
   $("lipi").setAttribute("aria-label", state.lipi === "deva" ? "Lipi, Devanagari. Switch to Telugu." : "Lipi, Telugu. Switch to Devanagari.");
   $("place").value = state.place;
+  applyStotraSize();
   applyPanes();
 }
 
 function applyPanes() {
   $("menu-panel").hidden = !menuOpen;
   $("menu").setAttribute("aria-expanded", menuOpen ? "true" : "false");
+  const reading = state.view === "stotras" || state.view === "stotra";
   $("back").hidden = menuOpen || state.view === "day";
-  $("date-nav").hidden = menuOpen || state.view === "year";
+  $("date-nav").hidden = menuOpen || state.view === "year" || reading;
   $("day").hidden = menuOpen || state.view !== "day";
   $("sankalp").hidden = menuOpen || state.view !== "sankalp";
   $("year").hidden = menuOpen || state.view !== "year";
+  $("stotras").hidden = menuOpen || state.view !== "stotras";
+  $("stotra").hidden = menuOpen || state.view !== "stotra";
+  document.body.classList.toggle("stotra-open", !menuOpen && state.view === "stotra");
 }
 
 function setMenu(open) {
@@ -95,9 +106,64 @@ function show(view) {
     return;
   }
   state.view = view;
-  history.pushState({ view }, "");
+  history.pushState({ view, stotra: state.stotra }, "");
   setMenu(false);
   render();
+}
+
+function showStotra(id) {
+  state.stotra = id;
+  state.view = "stotra";
+  history.pushState({ view: "stotra", stotra: id }, "");
+  setMenu(false);
+  render();
+}
+
+function applyStotraSize() {
+  $("stotra").dataset.size = String(state.stotraSize);
+  $("stotra-smaller").disabled = state.stotraSize <= -2;
+  $("stotra-larger").disabled = state.stotraSize >= 2;
+}
+
+function authorLine(stotra) {
+  const i = lipiIndex();
+  const note = stotra.note ? ` ${stotra.note[i]}` : "";
+  return `${stotra.author} — ${stotra.authorScript[i]}${note}`;
+}
+
+function paintStotraList() {
+  const i = lipiIndex();
+  const list = $("stotra-list");
+  list.replaceChildren();
+  for (const stotra of STOTRAS) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "stotra-name";
+    button.textContent = stotra.name[i];
+    button.addEventListener("click", () => showStotra(stotra.id));
+    list.append(button);
+  }
+}
+
+function paintStotra() {
+  const stotra = STOTRAS.find((item) => item.id === state.stotra);
+  if (!stotra) {
+    state.view = "stotras";
+    paintStotraList();
+    return;
+  }
+  const i = lipiIndex();
+  $("stotra-name").textContent = stotra.name[i];
+  $("stotra-author").textContent = authorLine(stotra);
+  const body = $("stotra-body");
+  body.replaceChildren();
+  for (const verse of stotra.verses[i]) {
+    const para = document.createElement("p");
+    para.className = "stotra-verse";
+    para.textContent = verse;
+    body.append(para);
+  }
+  body.scrollTop = 0;
 }
 
 const TILL_MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -264,7 +330,17 @@ function render() {
   applyChrome();
   if (state.view === "year") fillYear();
   else if (state.view === "sankalp") paintDay();
+  else if (state.view === "stotras") paintStotraList();
+  else if (state.view === "stotra") paintStotra();
   else fillDay();
+}
+
+function stepStotraSize(delta) {
+  const next = state.stotraSize + delta;
+  if (next < -2 || next > 2) return;
+  state.stotraSize = next;
+  writeStore();
+  applyStotraSize();
 }
 
 function bind() {
@@ -277,7 +353,10 @@ function bind() {
   $("menu").addEventListener("click", () => setMenu(!menuOpen));
   $("back").addEventListener("click", () => history.back());
   $("go-sankalp").addEventListener("click", () => show("sankalp"));
+  $("go-stotras").addEventListener("click", () => show("stotras"));
   $("go-year").addEventListener("click", () => show("year"));
+  $("stotra-smaller").addEventListener("click", () => stepStotraSize(-1));
+  $("stotra-larger").addEventListener("click", () => stepStotraSize(1));
   $("lipi").addEventListener("click", () => {
     state.lipi = state.lipi === "deva" ? "te" : "deva";
     writeStore();
@@ -331,9 +410,10 @@ function bind() {
 }
 
 readStore();
-history.replaceState({ view: "day" }, "");
+history.replaceState({ view: "day", stotra: state.stotra }, "");
 window.addEventListener("popstate", (event) => {
   state.view = event.state?.view || "day";
+  if (event.state?.stotra) state.stotra = event.state.stotra;
   setMenu(false);
   render();
 });
