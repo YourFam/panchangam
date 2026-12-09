@@ -105,7 +105,7 @@ const TILL_MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep
 function tithiNote(endMs) {
   const endIso = istIso(new Date(endMs));
   const [, month, date] = endIso.split("-");
-  return `Till ${date}-${TILL_MONTH[Number(month) - 1]}; ${formatClock(endMs)}`;
+  return `(${date}-${TILL_MONTH[Number(month) - 1]}, ${formatClock(endMs)})`;
 }
 
 function paintSpeech() {
@@ -118,13 +118,8 @@ function paintSpeech() {
     const item = document.createElement("li");
     if (index === 5) {
       item.className = "tithi";
-      const name = document.createElement("span");
-      name.className = "tithi-name";
-      name.textContent = line.replace(/ (తిథౌ|तिथौ)$/, "");
-      const till = document.createElement("span");
-      till.className = "tithi-till";
-      till.textContent = tithiNote(tithiEndMs(state.place, day));
-      item.append(name, till);
+      const name = line.replace(/ (తిథౌ|तिथौ)$/, "");
+      item.textContent = `${name} ${tithiNote(tithiEndMs(state.place, day))}`;
     } else {
       item.textContent = line;
     }
