@@ -39,12 +39,12 @@ assert(te[6] === "భౌమవాసరే", te[6]);
 assert(formatClock(day.sunrise).endsWith("AM"), formatClock(day.sunrise));
 assert(formatClock(day.sunset).endsWith("PM"), formatClock(day.sunset));
 
-const full = fullText(day, "deva", new Set(), "gurugram", "रामकृष्ण", "भारद्वाज");
+const full = fullText(day, "deva", new Set(), "gurugram");
 assert(full.includes("गुरुग्रामनगरे"), "place");
-assert(full.includes("रामकृष्ण") && full.includes("भारद्वाज"), "name");
+assert(full.includes("श्रीमान् ___________ सगोत्रः ___________ शर्माभिधेयः"), "blanks");
 assert(full.includes("शुभयोगे") && full.includes("धर्मपत्नी समेतोऽहम्"), "ending");
 assert(!full.includes(deva[8]), "full reading keeps the fixed yoga");
-const hyd = fullText(day, "deva", new Set(), "hyderabad", "", "");
+const hyd = fullText(day, "deva", new Set(), "hyderabad");
 assert(hyd.includes("भाग्यनगरे"), hyd.slice(80, 180));
 
 const kshaya = prepare("gurugram", "2026-03-19");

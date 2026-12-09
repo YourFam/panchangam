@@ -11182,10 +11182,11 @@
       `${karana[i]}${i ? " \u0C15\u0C30\u0C23\u0C47" : " \u0915\u0930\u0923\u0947"}`
     ];
   }
-  function fullText(day, lipi, doubled, placeId, name, gotra) {
+  var READING_BLANK = "___________";
+  function fullText(day, lipi, doubled, placeId) {
     const i = lipi === "te" ? 1 : 0;
     const clock = speech(day, lipi, doubled).slice(0, 8).join(", ");
-    return `${FULL_BEFORE[i]}${AREA[placeId][i]}${FULL_MID[i]}${clock}${FULL_AFTER[i]}${name.trim()}${FULL_TAIL[i]}${gotra.trim()}${FULL_END[i]}`;
+    return `${FULL_BEFORE[i]}${AREA[placeId][i]}${FULL_MID[i]}${clock}${FULL_AFTER[i]}${READING_BLANK}${FULL_TAIL[i]}${READING_BLANK}${FULL_END[i]}`;
   }
   function moonPhase(day) {
     if (day.paksha === "krishna" && day.n === 15) return "new";
@@ -11208,9 +11209,7 @@
     theme: "dark",
     view: "day",
     yearOffset: 0,
-    full: false,
-    name: "",
-    gotra: ""
+    full: false
   };
   var dayToken = 0;
   var yearToken = 0;
@@ -11218,8 +11217,6 @@
   var $ = (id) => document.getElementById(id);
   function readStore() {
     try {
-      state.name = localStorage.getItem("panchangam-name") || "";
-      state.gotra = localStorage.getItem("panchangam-gotra") || "";
       const theme = localStorage.getItem("panchangam-theme");
       const lipi = localStorage.getItem("panchangam-lipi");
       if (theme === "light" || theme === "dark") state.theme = theme;
@@ -11229,8 +11226,6 @@
   }
   function writeStore() {
     try {
-      localStorage.setItem("panchangam-name", state.name);
-      localStorage.setItem("panchangam-gotra", state.gotra);
       localStorage.setItem("panchangam-theme", state.theme);
       localStorage.setItem("panchangam-lipi", state.lipi);
     } catch {
@@ -11270,7 +11265,7 @@
       item.textContent = line;
       list.append(item);
     }
-    $("full").textContent = fullText(day, state.lipi, doubled, state.place, state.name, state.gotra);
+    $("full").textContent = fullText(day, state.lipi, doubled, state.place);
   }
   function paintDay() {
     const day = prepare(state.place, state.iso);
@@ -11290,7 +11285,6 @@
     $("set").textContent = formatClock(day.sunset);
     paintSpeech();
     $("full").hidden = !state.full;
-    $("who").hidden = !state.full;
     $("full-btn").setAttribute("aria-expanded", state.full ? "true" : "false");
     $("full-btn").textContent = state.full ? "Hide reading" : "Full reading";
     $("obs").replaceChildren();
@@ -11449,18 +11443,9 @@
     $("full-btn").addEventListener("click", () => {
       state.full = !state.full;
       $("full").hidden = !state.full;
-      $("who").hidden = !state.full;
       $("full-btn").setAttribute("aria-expanded", state.full ? "true" : "false");
       $("full-btn").textContent = state.full ? "Hide reading" : "Full reading";
     });
-    const onWho = () => {
-      state.name = $("name").value;
-      state.gotra = $("gotra").value;
-      writeStore();
-      paintSpeech();
-    };
-    $("name").addEventListener("input", onWho);
-    $("gotra").addEventListener("input", onWho);
     $("year-prev").addEventListener("click", () => {
       if (state.yearOffset <= -5) return;
       state.yearOffset -= 1;
@@ -11473,8 +11458,6 @@
     });
   }
   readStore();
-  $("name").value = state.name;
-  $("gotra").value = state.gotra;
   bind();
   render();
   if ("serviceWorker" in navigator) {

@@ -529,10 +529,12 @@ export function speech(day, lipi, doubled) {
   ];
 }
 
-export function fullText(day, lipi, doubled, placeId, name, gotra) {
+const READING_BLANK = "___________";
+
+export function fullText(day, lipi, doubled, placeId) {
   const i = lipi === "te" ? 1 : 0;
   const clock = speech(day, lipi, doubled).slice(0, 8).join(", ");
-  return `${FULL_BEFORE[i]}${AREA[placeId][i]}${FULL_MID[i]}${clock}${FULL_AFTER[i]}${name.trim()}${FULL_TAIL[i]}${gotra.trim()}${FULL_END[i]}`;
+  return `${FULL_BEFORE[i]}${AREA[placeId][i]}${FULL_MID[i]}${clock}${FULL_AFTER[i]}${READING_BLANK}${FULL_TAIL[i]}${READING_BLANK}${FULL_END[i]}`;
 }
 
 export function moonPhase(day) {

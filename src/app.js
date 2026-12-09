@@ -18,9 +18,7 @@ const state = {
   theme: "dark",
   view: "day",
   yearOffset: 0,
-  full: false,
-  name: "",
-  gotra: ""
+  full: false
 };
 
 let dayToken = 0;
@@ -31,8 +29,6 @@ const $ = (id) => document.getElementById(id);
 
 function readStore() {
   try {
-    state.name = localStorage.getItem("panchangam-name") || "";
-    state.gotra = localStorage.getItem("panchangam-gotra") || "";
     const theme = localStorage.getItem("panchangam-theme");
     const lipi = localStorage.getItem("panchangam-lipi");
     if (theme === "light" || theme === "dark") state.theme = theme;
@@ -44,8 +40,6 @@ function readStore() {
 
 function writeStore() {
   try {
-    localStorage.setItem("panchangam-name", state.name);
-    localStorage.setItem("panchangam-gotra", state.gotra);
     localStorage.setItem("panchangam-theme", state.theme);
     localStorage.setItem("panchangam-lipi", state.lipi);
   } catch {
@@ -91,7 +85,7 @@ function paintSpeech() {
     item.textContent = line;
     list.append(item);
   }
-  $("full").textContent = fullText(day, state.lipi, doubled, state.place, state.name, state.gotra);
+  $("full").textContent = fullText(day, state.lipi, doubled, state.place);
 }
 
 function paintDay() {
@@ -112,7 +106,6 @@ function paintDay() {
   $("set").textContent = formatClock(day.sunset);
   paintSpeech();
   $("full").hidden = !state.full;
-  $("who").hidden = !state.full;
   $("full-btn").setAttribute("aria-expanded", state.full ? "true" : "false");
   $("full-btn").textContent = state.full ? "Hide reading" : "Full reading";
   $("obs").replaceChildren();
@@ -270,18 +263,9 @@ function bind() {
   $("full-btn").addEventListener("click", () => {
     state.full = !state.full;
     $("full").hidden = !state.full;
-    $("who").hidden = !state.full;
     $("full-btn").setAttribute("aria-expanded", state.full ? "true" : "false");
     $("full-btn").textContent = state.full ? "Hide reading" : "Full reading";
   });
-  const onWho = () => {
-    state.name = $("name").value;
-    state.gotra = $("gotra").value;
-    writeStore();
-    paintSpeech();
-  };
-  $("name").addEventListener("input", onWho);
-  $("gotra").addEventListener("input", onWho);
   $("year-prev").addEventListener("click", () => {
     if (state.yearOffset <= -5) return;
     state.yearOffset -= 1;
@@ -295,8 +279,6 @@ function bind() {
 }
 
 readStore();
-$("name").value = state.name;
-$("gotra").value = state.gotra;
 bind();
 render();
 
