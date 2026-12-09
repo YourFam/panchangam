@@ -100,26 +100,36 @@ function show(view) {
   render();
 }
 
-function tithiNote(day, endMs) {
-  const clock = formatClock(endMs);
+const TILL_MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function tithiNote(endMs) {
   const endIso = istIso(new Date(endMs));
-  if (endIso === day.iso) return `(${clock})`;
-  const [date, month] = formatDate(endIso).split(" ");
-  return `(${clock}, ${date} ${month})`;
+  const [, month, date] = endIso.split("-");
+  return `Till ${date}-${TILL_MONTH[Number(month) - 1]}; ${formatClock(endMs)}`;
 }
 
 function paintSpeech() {
   const day = prepare(state.place, state.iso);
   const doubled = doubledNow();
   const lines = speech(day, state.lipi, doubled);
-  lines[5] = `${lines[5]} ${tithiNote(day, tithiEndMs(state.place, day))}`;
   const list = $("short");
   list.replaceChildren();
-  for (const line of lines) {
+  lines.forEach((line, index) => {
     const item = document.createElement("li");
-    item.textContent = line;
+    if (index === 5) {
+      item.className = "tithi";
+      const name = document.createElement("span");
+      name.className = "tithi-name";
+      name.textContent = line.replace(/ (తిథౌ|तिथौ)$/, "");
+      const till = document.createElement("span");
+      till.className = "tithi-till";
+      till.textContent = tithiNote(tithiEndMs(state.place, day));
+      item.append(name, till);
+    } else {
+      item.textContent = line;
+    }
     list.append(item);
-  }
+  });
   $("full").textContent = fullText(day, state.lipi, doubled, state.place);
 }
 
