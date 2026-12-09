@@ -87,9 +87,13 @@ select {
 }
 
 .icon, .text-btn {
-  min-width: 2.4rem;
+  min-width: 2.6rem;
+  min-height: 2.6rem;
   padding: 0.35rem 0.7rem;
 }
+
+.icon { display: inline-flex; align-items: center; justify-content: center; font-size: 1.45rem; }
+.icon svg { width: 1.2rem; height: 1.2rem; display: block; }
 
 .icon[aria-pressed="true"] {
   background: var(--saffron);
@@ -105,10 +109,10 @@ select {
 }
 
 .step {
-  width: 2.2rem;
-  height: 2.2rem;
+  width: 2.8rem;
+  height: 2.8rem;
   padding: 0;
-  font-size: 1.25rem;
+  font-size: 2rem;
   line-height: 1;
 }
 
@@ -147,11 +151,12 @@ button.date {
   border: none;
   padding: 0;
   color: inherit;
-  font-size: 1.05rem;
+  font-size: 1.55rem;
+  font-weight: 650;
   pointer-events: none;
 }
 
-.weekday { color: #A9B4D6; font-size: 0.85rem; }
+.weekday { color: #A9B4D6; font-size: 1.08rem; }
 body.light .weekday { color: #2C3D6E; }
 
 .sky {
@@ -211,6 +216,17 @@ body.light .weekday { color: #2C3D6E; }
 
 .sun.rise { background: radial-gradient(circle at 35% 35%, #FFE7B0, #F0A030 58%, #E07020); }
 .sun.set { background: radial-gradient(circle at 40% 40%, #F6C8AE, #E07A45 55%, #8E3038); }
+
+.mark {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+}
+
+.mark.brahma {
+  background: #E0C17A;
+  clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%);
+}
 
 .sankalp {
   margin: 0.85rem 0 0.9rem;
@@ -321,25 +337,31 @@ body.light .year-name { color: var(--saffron-deep); }
 
 .status:empty { display: none; }
 
-.reveal {
-  display: block;
-  width: fit-content;
-  margin: 1.15rem auto 0.1rem;
-  padding: 0.28rem 0.8rem;
-  background: transparent;
-  text-align: center;
-  font-size: 0.78rem;
-  line-height: 1.3;
-  color: var(--saffron);
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
 }
 
-body.light .reveal { color: var(--saffron-deep); }
+.menu button {
+  width: 100%;
+  text-align: left;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  padding: 0.8rem 0.9rem;
+  font-size: 1.08rem;
+  cursor: pointer;
+}
+
+.menu .switch { display: flex; justify-content: space-between; gap: 0.8rem; align-items: center; }
+.menu .switch strong { font-weight: 650; color: var(--saffron); }
+body.light .menu .switch strong { color: var(--saffron-deep); }
 
 .full {
-  margin-top: 1rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--line);
-  font-size: 1.12rem;
+  margin: 0.4rem 0 0;
+  font-size: 1.35rem;
   line-height: 1.7;
 }
 

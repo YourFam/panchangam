@@ -4645,36 +4645,36 @@
         return (shadow2.r - shadow1.r) / dt;
       }
       function PeakEarthShadow(search_center_time) {
-        const window = 0.03;
-        const t1 = search_center_time.AddDays(-window);
-        const t2 = search_center_time.AddDays(+window);
+        const window2 = 0.03;
+        const t1 = search_center_time.AddDays(-window2);
+        const t2 = search_center_time.AddDays(+window2);
         const tx = Search((time) => ShadowDistanceSlope(EarthShadow, time), t1, t2);
         if (!tx)
           throw "Failed to find peak Earth shadow time.";
         return EarthShadow(tx);
       }
       function PeakMoonShadow(search_center_time) {
-        const window = 0.03;
-        const t1 = search_center_time.AddDays(-window);
-        const t2 = search_center_time.AddDays(+window);
+        const window2 = 0.03;
+        const t1 = search_center_time.AddDays(-window2);
+        const t2 = search_center_time.AddDays(+window2);
         const tx = Search((time) => ShadowDistanceSlope(MoonShadow, time), t1, t2);
         if (!tx)
           throw "Failed to find peak Moon shadow time.";
         return MoonShadow(tx);
       }
       function PeakPlanetShadow(body, planet_radius_km, search_center_time) {
-        const window = 1;
-        const t1 = search_center_time.AddDays(-window);
-        const t2 = search_center_time.AddDays(+window);
+        const window2 = 1;
+        const t1 = search_center_time.AddDays(-window2);
+        const t2 = search_center_time.AddDays(+window2);
         const tx = Search((time) => PlanetShadowSlope(body, planet_radius_km, time), t1, t2);
         if (!tx)
           throw "Failed to find peak planet shadow time.";
         return PlanetShadow(body, planet_radius_km, tx);
       }
       function PeakLocalMoonShadow(search_center_time, observer2) {
-        const window = 0.2;
-        const t1 = search_center_time.AddDays(-window);
-        const t2 = search_center_time.AddDays(+window);
+        const window2 = 0.2;
+        const t1 = search_center_time.AddDays(-window2);
+        const t2 = search_center_time.AddDays(+window2);
         function shadowfunc(time2) {
           return LocalMoonShadow(time2, observer2);
         }
@@ -4684,9 +4684,9 @@
         return LocalMoonShadow(time, observer2);
       }
       function ShadowSemiDurationMinutes(center_time, radius_limit, window_minutes) {
-        const window = window_minutes / (24 * 60);
-        const before = center_time.AddDays(-window);
-        const after = center_time.AddDays(+window);
+        const window2 = window_minutes / (24 * 60);
+        const before = center_time.AddDays(-window2);
+        const after = center_time.AddDays(+window2);
         const t1 = Search((time) => -(EarthShadow(time).r - radius_limit), before, center_time);
         const t2 = Search((time) => +(EarthShadow(time).r - radius_limit), center_time, after);
         if (!t1 || !t2)
@@ -8465,8 +8465,8 @@
       function getArunodaya(sunrise) {
         return new Date(sunrise.getTime() - 96 * 60 * 1e3);
       }
-      function isInWindow(moment, window) {
-        return moment >= window.start && moment <= window.end;
+      function isInWindow(moment, window2) {
+        return moment >= window2.start && moment <= window2.end;
       }
       function isVishtiKaranaAt(time) {
         const sunLon = (0, astronomy_engine_1.Ecliptic)((0, astronomy_engine_1.GeoVector)(astronomy_engine_1.Body.Sun, time, true)).elon;
@@ -10113,7 +10113,7 @@
           prevDate.setDate(prevDate.getDate() - 1);
           prevSunset = (0, calculations_1.getSunset)(prevDate, observer2, options) || void 0;
         }
-        const brahmaMuhurta = sunrise ? (0, calculations_1.calculateBrahmaMuhurta)(sunrise, prevSunset) : null;
+        const brahmaMuhurta2 = sunrise ? (0, calculations_1.calculateBrahmaMuhurta)(sunrise, prevSunset) : null;
         const govardhanMuhurta = sunrise && sunset ? (0, calculations_1.calculateGovardhanMuhurta)(sunrise, sunset) : null;
         const vara = (0, calculations_1.getVara)(anchorDate, observer2, options?.timezoneOffset);
         const yamagandaKalam = sunrise && sunset ? (0, calculations_1.calculateYamagandaKalam)(sunrise, sunset, vara) : null;
@@ -10245,7 +10245,7 @@
           choghadiya: sunrise && sunset && nextSunrise ? (0, choghadiya_1.calculateChoghadiya)(sunrise, sunset, nextSunrise, vara) : { day: [], night: [] },
           gowri: sunrise && sunset && nextSunrise ? (0, gowri_1.calculateGowriPanchangam)(sunrise, sunset, nextSunrise, vara) : { day: [], night: [] },
           abhijitMuhurta,
-          brahmaMuhurta,
+          brahmaMuhurta: brahmaMuhurta2,
           govardhanMuhurta,
           yamagandaKalam,
           gulikaKalam,
@@ -11059,7 +11059,7 @@
   }
   function collectObservances(days, meta, today, showLunar) {
     const rows = [];
-    const window = civilWindow(today);
+    const window2 = civilWindow(today);
     GENERAL.forEach((item, index) => {
       let iso = null;
       if (item.when === "tithi") iso = matchDate(days, item);
@@ -11079,7 +11079,7 @@
     });
     ENGLISH.forEach((item) => {
       for (const iso of inYear(meta, item.month, item.day)) {
-        if (iso < window.min || iso > window.max) continue;
+        if (iso < window2.min || iso > window2.max) continue;
         rows.push({
           type: "english",
           iso,
@@ -11160,6 +11160,25 @@
     if (index == null) return [String(name), String(name)];
     return KARANA[index];
   }
+  function tithiEndMs(placeId, day) {
+    const target = day.tithiIndex;
+    const month = day.month;
+    const adhika = !!day.adhika;
+    let cursor = day;
+    for (let guard = 0; guard < 4; guard += 1) {
+      const span = cursor.spans.find((item) => item.index === target && item.start <= cursor.sunrise && cursor.sunrise < item.end);
+      if (!span) return cursor.sunrise;
+      const next = getDay(placeId, addDays(cursor.iso, 1));
+      const same = next.tithiIndex === target && next.month === month && !!next.adhika === adhika;
+      if (!same || span.end < cursor.nextSunrise - 60 * 1e3) return span.end;
+      cursor = next;
+    }
+    return cursor.sunrise;
+  }
+  function brahmaMuhurta(sunrise, previousSunset) {
+    const muhurta = (sunrise - previousSunset) / 15;
+    return { start: sunrise - 2 * muhurta, end: sunrise - muhurta };
+  }
   function speech(day, lipi, doubled) {
     const i = lipi === "te" ? 1 : 0;
     const uttara = day.sunRashi <= 2 || day.sunRashi >= 9;
@@ -11200,7 +11219,8 @@
   var WINDOW = civilWindow(TODAY);
   var SUN = {
     rise: ["\u0938\u0942\u0930\u094D\u092F\u094B\u0926\u092F", "\u0C38\u0C42\u0C30\u0C4D\u0C2F\u0C4B\u0C26\u0C2F\u0C02"],
-    set: ["\u0938\u0942\u0930\u094D\u092F\u093E\u0938\u094D\u0924", "\u0C38\u0C42\u0C30\u0C4D\u0C2F\u0C3E\u0C38\u0C4D\u0C24\u0C2E\u0C2F\u0C02"]
+    set: ["\u0938\u0942\u0930\u094D\u092F\u093E\u0938\u094D\u0924", "\u0C38\u0C42\u0C30\u0C4D\u0C2F\u0C3E\u0C38\u0C4D\u0C24\u0C2E\u0C2F\u0C02"],
+    brahma: ["\u092C\u094D\u0930\u0939\u094D\u092E\u092E\u0941\u0939\u0942\u0930\u094D\u0924", "\u0C2C\u0C4D\u0C30\u0C39\u0C4D\u0C2E\u0C2E\u0C41\u0C39\u0C42\u0C30\u0C4D\u0C24\u0C02"]
   };
   var state = {
     place: "gurugram",
@@ -11208,9 +11228,9 @@
     lipi: "deva",
     theme: "dark",
     view: "day",
-    yearOffset: 0,
-    full: false
+    yearOffset: 0
   };
+  var menuOpen = false;
   var dayToken = 0;
   var yearToken = 0;
   var shown = null;
@@ -11245,22 +11265,49 @@
   function applyChrome() {
     document.body.classList.toggle("light", state.theme === "light");
     $("theme-color").setAttribute("content", state.theme === "light" ? "#F7F1E6" : "#1B1410");
-    $("theme").setAttribute("aria-pressed", state.theme === "light" ? "true" : "false");
-    $("theme").setAttribute("aria-label", state.theme === "light" ? "Dark theme" : "Light theme");
-    $("theme").textContent = state.theme === "light" ? "\u263E" : "\u2600";
-    $("lipi").textContent = state.lipi === "deva" ? "\u0C24\u0C46" : "\u0905";
-    $("lipi").setAttribute("aria-label", state.lipi === "deva" ? "Telugu script" : "Devanagari script");
+    $("theme-value").textContent = state.theme === "light" ? "Light" : "Dark";
+    $("theme").setAttribute("aria-label", state.theme === "light" ? "Theme, light. Switch to dark." : "Theme, dark. Switch to light.");
+    $("lipi-value").textContent = state.lipi === "deva" ? "Devanagari" : "Telugu";
+    $("lipi").setAttribute("aria-label", state.lipi === "deva" ? "Lipi, Devanagari. Switch to Telugu." : "Lipi, Telugu. Switch to Devanagari.");
     $("place").value = state.place;
-    $("view-toggle").textContent = state.view === "day" ? "Year" : "Day";
+    $("menu-panel").hidden = !menuOpen;
+    $("menu").setAttribute("aria-expanded", menuOpen ? "true" : "false");
+    $("back").hidden = state.view === "day";
+    $("date-nav").hidden = state.view === "year";
     $("day").hidden = state.view !== "day";
+    $("sankalp").hidden = state.view !== "sankalp";
     $("year").hidden = state.view !== "year";
+  }
+  function setMenu(open) {
+    menuOpen = open;
+    $("menu-panel").hidden = !open;
+    $("menu").setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function show(view) {
+    if (state.view === view) {
+      setMenu(false);
+      return;
+    }
+    state.view = view;
+    history.pushState({ view }, "");
+    setMenu(false);
+    render();
+  }
+  function tithiNote(day, endMs) {
+    const clock = formatClock(endMs);
+    const endIso = istIso(new Date(endMs));
+    if (endIso === day.iso) return `(${clock})`;
+    const [date, month] = formatDate(endIso).split(" ");
+    return `(${clock}, ${date} ${month})`;
   }
   function paintSpeech() {
     const day = prepare(state.place, state.iso);
     const doubled = doubledNow();
+    const lines = speech(day, state.lipi, doubled);
+    lines[5] = `${lines[5]} ${tithiNote(day, tithiEndMs(state.place, day))}`;
     const list = $("short");
     list.replaceChildren();
-    for (const line of speech(day, state.lipi, doubled)) {
+    for (const line of lines) {
       const item = document.createElement("li");
       item.textContent = line;
       list.append(item);
@@ -11281,14 +11328,14 @@
     $("moon").className = `moon ${moonPhase(day)}`;
     $("rise-label").textContent = SUN.rise[i];
     $("set-label").textContent = SUN.set[i];
+    $("brahma-label").textContent = SUN.brahma[i];
     $("rise").textContent = formatClock(day.sunrise);
     $("set").textContent = formatClock(day.sunset);
+    const brahma = brahmaMuhurta(day.sunrise, getDay(state.place, addDays(state.iso, -1)).sunset);
+    $("brahma").textContent = `${formatClock(brahma.start)} \u2013 ${formatClock(brahma.end)}`;
     paintSpeech();
-    $("full").hidden = !state.full;
-    $("full-btn").setAttribute("aria-expanded", state.full ? "true" : "false");
-    $("full-btn").textContent = state.full ? "Hide reading" : "Full reading";
     $("obs").replaceChildren();
-    $("day-status").textContent = "Reading this year\u2026";
+    $("day-status").textContent = state.view === "day" ? "Reading this year\u2026" : "";
   }
   function paintRows(target, rows, withWhen) {
     target.replaceChildren();
@@ -11328,8 +11375,7 @@
       if (withWhen) {
         node.addEventListener("click", () => {
           state.iso = row.iso;
-          state.view = "day";
-          render();
+          show("day");
         });
       }
       target.append(node);
@@ -11395,8 +11441,9 @@
   }
   function render() {
     applyChrome();
-    if (state.view === "day") fillDay();
-    else fillYear();
+    if (state.view === "year") fillYear();
+    else if (state.view === "sankalp") paintDay();
+    else fillDay();
   }
   function bind() {
     $("place").addEventListener("change", () => {
@@ -11405,6 +11452,10 @@
       state.yearOffset = 0;
       render();
     });
+    $("menu").addEventListener("click", () => setMenu(!menuOpen));
+    $("back").addEventListener("click", () => history.back());
+    $("go-sankalp").addEventListener("click", () => show("sankalp"));
+    $("go-year").addEventListener("click", () => show("year"));
     $("lipi").addEventListener("click", () => {
       state.lipi = state.lipi === "deva" ? "te" : "deva";
       writeStore();
@@ -11415,9 +11466,8 @@
       writeStore();
       applyChrome();
     });
-    $("view-toggle").addEventListener("click", () => {
-      state.view = state.view === "day" ? "year" : "day";
-      render();
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setMenu(false);
     });
     $("prev").addEventListener("click", () => {
       if (state.iso <= WINDOW.min) return;
@@ -11452,12 +11502,6 @@
       state.iso = value < WINDOW.min ? WINDOW.min : value > WINDOW.max ? WINDOW.max : value;
       render();
     });
-    $("full-btn").addEventListener("click", () => {
-      state.full = !state.full;
-      $("full").hidden = !state.full;
-      $("full-btn").setAttribute("aria-expanded", state.full ? "true" : "false");
-      $("full-btn").textContent = state.full ? "Hide reading" : "Full reading";
-    });
     $("year-prev").addEventListener("click", () => {
       if (state.yearOffset <= -5) return;
       state.yearOffset -= 1;
@@ -11470,6 +11514,12 @@
     });
   }
   readStore();
+  history.replaceState({ view: "day" }, "");
+  window.addEventListener("popstate", (event) => {
+    state.view = event.state?.view || "day";
+    setMenu(false);
+    render();
+  });
   bind();
   render();
   if ("serviceWorker" in navigator) {

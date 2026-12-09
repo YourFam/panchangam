@@ -16,41 +16,54 @@
   <div class="stage">
     <main class="phone">
       <header>
+        <button type="button" class="icon" id="back" hidden aria-label="Back">‹</button>
+        <button type="button" class="icon" id="menu" aria-expanded="false" aria-controls="menu-panel" aria-label="Menu">
+          <svg viewBox="0 0 256 256" aria-hidden="true">
+            <line x1="40" y1="64" x2="216" y2="64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="16"/>
+            <line x1="40" y1="128" x2="216" y2="128" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="16"/>
+            <line x1="40" y1="192" x2="216" y2="192" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="16"/>
+          </svg>
+        </button>
         <select id="place" aria-label="Place">
           <option value="gurugram">Gurugram</option>
           <option value="vijayawada">Vijayawada</option>
           <option value="hyderabad">Hyderabad</option>
           <option value="tetali">Tetali</option>
         </select>
-        <div class="toggles">
-          <button type="button" class="icon" id="lipi" aria-label="Telugu script">తె</button>
-          <button type="button" class="icon" id="theme" aria-pressed="false" aria-label="Light theme">☀</button>
-          <button type="button" class="text-btn" id="view-toggle">Year</button>
-        </div>
       </header>
+      <div class="menu" id="menu-panel" hidden>
+        <button type="button" id="go-sankalp">Sankalpam</button>
+        <button type="button" id="go-year">Important Days &amp; Holidays</button>
+        <button type="button" class="switch" id="lipi"><span>Lipi</span><strong id="lipi-value"></strong></button>
+        <button type="button" class="switch" id="theme"><span>Theme</span><strong id="theme-value"></strong></button>
+      </div>
+
+      <div class="date-nav" id="date-nav">
+        <button type="button" class="step" id="prev" aria-label="Previous day">‹</button>
+        <div class="date-block">
+          <button type="button" class="date" id="date" tabindex="-1" aria-hidden="true"></button>
+          <div class="weekday" id="weekday"></div>
+          <input type="date" id="date-input" class="date-input" aria-label="Choose a date">
+        </div>
+        <button type="button" class="step" id="next" aria-label="Next day">›</button>
+      </div>
 
       <section id="day">
-        <div class="date-nav">
-          <button type="button" class="step" id="prev" aria-label="Previous day">‹</button>
-          <div class="date-block">
-            <button type="button" class="date" id="date" tabindex="-1" aria-hidden="true"></button>
-            <div class="weekday" id="weekday"></div>
-            <input type="date" id="date-input" class="date-input" aria-label="Choose a date">
-          </div>
-          <button type="button" class="step" id="next" aria-label="Next day">›</button>
-        </div>
         <div class="sky">
           <div class="moon" id="moon" aria-hidden="true"></div>
           <div class="times">
             <div class="time"><i class="sun rise" aria-hidden="true"></i><span id="rise-label"></span><strong id="rise"></strong></div>
             <div class="time"><i class="sun set" aria-hidden="true"></i><span id="set-label"></span><strong id="set"></strong></div>
+            <div class="time"><i class="mark brahma" aria-hidden="true"></i><span id="brahma-label"></span><strong id="brahma"></strong></div>
           </div>
         </div>
         <ul class="sankalp" id="short"></ul>
         <div class="observances" id="obs"></div>
         <p class="status" id="day-status"></p>
-        <p class="full" id="full" hidden></p>
-        <button type="button" class="reveal" id="full-btn" aria-expanded="false">Full reading</button>
+      </section>
+
+      <section id="sankalp" hidden>
+        <p class="full" id="full"></p>
       </section>
 
       <section id="year" hidden>

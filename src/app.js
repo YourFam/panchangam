@@ -1,14 +1,15 @@
 import { PLACES, TYPES, WEEKDAYS } from "./words.js";
 import {
   prepare, speech, fullText, moonPhase, formatDate, formatClock, loadYear,
-  teluguGreg, civilWindow, todayIso, addDays
+  teluguGreg, civilWindow, todayIso, addDays, getDay, tithiEndMs, brahmaMuhurta, istIso
 } from "./engine.js";
 
 const TODAY = todayIso();
 const WINDOW = civilWindow(TODAY);
 const SUN = {
   rise: ["सूर्योदय", "సూర్యోదయం"],
-  set: ["सूर्यास्त", "సూర్యాస్తమయం"]
+  set: ["सूर्यास्त", "సూర్యాస్తమయం"],
+  brahma: ["ब्रह्ममुहूर्त", "బ్రహ్మముహూర్తం"]
 };
 
 const state = {
@@ -17,9 +18,10 @@ const state = {
   lipi: "deva",
   theme: "dark",
   view: "day",
-  yearOffset: 0,
-  full: false
+  yearOffset: 0
 };
+
+let menuOpen = false;
 
 let dayToken = 0;
 let yearToken = 0;
@@ -64,23 +66,53 @@ function doubledNow() {
 function applyChrome() {
   document.body.classList.toggle("light", state.theme === "light");
   $("theme-color").setAttribute("content", state.theme === "light" ? "#F7F1E6" : "#1B1410");
-  $("theme").setAttribute("aria-pressed", state.theme === "light" ? "true" : "false");
-  $("theme").setAttribute("aria-label", state.theme === "light" ? "Dark theme" : "Light theme");
-  $("theme").textContent = state.theme === "light" ? "☾" : "☀";
-  $("lipi").textContent = state.lipi === "deva" ? "తె" : "अ";
-  $("lipi").setAttribute("aria-label", state.lipi === "deva" ? "Telugu script" : "Devanagari script");
+  $("theme-value").textContent = state.theme === "light" ? "Light" : "Dark";
+  $("theme").setAttribute("aria-label", state.theme === "light" ? "Theme, light. Switch to dark." : "Theme, dark. Switch to light.");
+  $("lipi-value").textContent = state.lipi === "deva" ? "Devanagari" : "Telugu";
+  $("lipi").setAttribute("aria-label", state.lipi === "deva" ? "Lipi, Devanagari. Switch to Telugu." : "Lipi, Telugu. Switch to Devanagari.");
   $("place").value = state.place;
-  $("view-toggle").textContent = state.view === "day" ? "Year" : "Day";
+  $("menu-panel").hidden = !menuOpen;
+  $("menu").setAttribute("aria-expanded", menuOpen ? "true" : "false");
+  $("back").hidden = state.view === "day";
+  $("date-nav").hidden = state.view === "year";
   $("day").hidden = state.view !== "day";
+  $("sankalp").hidden = state.view !== "sankalp";
   $("year").hidden = state.view !== "year";
+}
+
+function setMenu(open) {
+  menuOpen = open;
+  $("menu-panel").hidden = !open;
+  $("menu").setAttribute("aria-expanded", open ? "true" : "false");
+}
+
+function show(view) {
+  if (state.view === view) {
+    setMenu(false);
+    return;
+  }
+  state.view = view;
+  history.pushState({ view }, "");
+  setMenu(false);
+  render();
+}
+
+function tithiNote(day, endMs) {
+  const clock = formatClock(endMs);
+  const endIso = istIso(new Date(endMs));
+  if (endIso === day.iso) return `(${clock})`;
+  const [date, month] = formatDate(endIso).split(" ");
+  return `(${clock}, ${date} ${month})`;
 }
 
 function paintSpeech() {
   const day = prepare(state.place, state.iso);
   const doubled = doubledNow();
+  const lines = speech(day, state.lipi, doubled);
+  lines[5] = `${lines[5]} ${tithiNote(day, tithiEndMs(state.place, day))}`;
   const list = $("short");
   list.replaceChildren();
-  for (const line of speech(day, state.lipi, doubled)) {
+  for (const line of lines) {
     const item = document.createElement("li");
     item.textContent = line;
     list.append(item);
@@ -102,14 +134,14 @@ function paintDay() {
   $("moon").className = `moon ${moonPhase(day)}`;
   $("rise-label").textContent = SUN.rise[i];
   $("set-label").textContent = SUN.set[i];
+  $("brahma-label").textContent = SUN.brahma[i];
   $("rise").textContent = formatClock(day.sunrise);
   $("set").textContent = formatClock(day.sunset);
+  const brahma = brahmaMuhurta(day.sunrise, getDay(state.place, addDays(state.iso, -1)).sunset);
+  $("brahma").textContent = `${formatClock(brahma.start)} – ${formatClock(brahma.end)}`;
   paintSpeech();
-  $("full").hidden = !state.full;
-  $("full-btn").setAttribute("aria-expanded", state.full ? "true" : "false");
-  $("full-btn").textContent = state.full ? "Hide reading" : "Full reading";
   $("obs").replaceChildren();
-  $("day-status").textContent = "Reading this year…";
+  $("day-status").textContent = state.view === "day" ? "Reading this year…" : "";
 }
 
 function paintRows(target, rows, withWhen) {
@@ -150,8 +182,7 @@ function paintRows(target, rows, withWhen) {
     if (withWhen) {
       node.addEventListener("click", () => {
         state.iso = row.iso;
-        state.view = "day";
-        render();
+        show("day");
       });
     }
     target.append(node);
@@ -221,8 +252,9 @@ function scrollYearToToday() {
 
 function render() {
   applyChrome();
-  if (state.view === "day") fillDay();
-  else fillYear();
+  if (state.view === "year") fillYear();
+  else if (state.view === "sankalp") paintDay();
+  else fillDay();
 }
 
 function bind() {
@@ -232,6 +264,10 @@ function bind() {
     state.yearOffset = 0;
     render();
   });
+  $("menu").addEventListener("click", () => setMenu(!menuOpen));
+  $("back").addEventListener("click", () => history.back());
+  $("go-sankalp").addEventListener("click", () => show("sankalp"));
+  $("go-year").addEventListener("click", () => show("year"));
   $("lipi").addEventListener("click", () => {
     state.lipi = state.lipi === "deva" ? "te" : "deva";
     writeStore();
@@ -242,9 +278,8 @@ function bind() {
     writeStore();
     applyChrome();
   });
-  $("view-toggle").addEventListener("click", () => {
-    state.view = state.view === "day" ? "year" : "day";
-    render();
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setMenu(false);
   });
   $("prev").addEventListener("click", () => {
     if (state.iso <= WINDOW.min) return;
@@ -273,12 +308,6 @@ function bind() {
     state.iso = value < WINDOW.min ? WINDOW.min : value > WINDOW.max ? WINDOW.max : value;
     render();
   });
-  $("full-btn").addEventListener("click", () => {
-    state.full = !state.full;
-    $("full").hidden = !state.full;
-    $("full-btn").setAttribute("aria-expanded", state.full ? "true" : "false");
-    $("full-btn").textContent = state.full ? "Hide reading" : "Full reading";
-  });
   $("year-prev").addEventListener("click", () => {
     if (state.yearOffset <= -5) return;
     state.yearOffset -= 1;
@@ -292,6 +321,12 @@ function bind() {
 }
 
 readStore();
+history.replaceState({ view: "day" }, "");
+window.addEventListener("popstate", (event) => {
+  state.view = event.state?.view || "day";
+  setMenu(false);
+  render();
+});
 bind();
 render();
 

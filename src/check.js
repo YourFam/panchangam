@@ -1,6 +1,7 @@
 import { GENERAL, ENGLISH, TITHI_DAYS, AVATARA } from "./lists.js";
 import {
-  addDays, prepare, yearMeta, getDay, withSam, collectObservances, speech, fullText, formatClock
+  addDays, prepare, yearMeta, getDay, withSam, collectObservances, speech, fullText, formatClock,
+  tithiEndMs, brahmaMuhurta, istIso
 } from "./engine.js";
 
 function fail(message) {
@@ -38,6 +39,12 @@ assert(te[1] === "దక్షిణాయనే", te[1]);
 assert(te[6] === "భౌమవాసరే", te[6]);
 assert(formatClock(day.sunrise).endsWith("AM"), formatClock(day.sunrise));
 assert(formatClock(day.sunset).endsWith("PM"), formatClock(day.sunset));
+const tithiEnd = tithiEndMs("gurugram", day);
+assert(formatClock(tithiEnd) === "6:21 AM" && istIso(new Date(tithiEnd)) === "2026-12-09", formatClock(tithiEnd));
+const ninth = prepare("gurugram", "2026-12-09");
+assert(formatClock(tithiEndMs("gurugram", ninth)) === "8:46 AM", formatClock(tithiEndMs("gurugram", ninth)));
+const brahma = brahmaMuhurta(day.sunrise, getDay("gurugram", addDays(day.iso, -1)).sunset);
+assert(formatClock(brahma.start) === "5:12 AM" && formatClock(brahma.end) === "6:07 AM", `${formatClock(brahma.start)} ${formatClock(brahma.end)}`);
 
 const full = fullText(day, "deva", new Set(), "gurugram");
 assert(full.includes("गुरुग्रामनगरे"), "place");

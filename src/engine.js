@@ -506,6 +506,29 @@ function karanaPair(name) {
   return KARANA[index];
 }
 
+// The sunrise tithi can end after the next sunrise. The library closes that span at the next sunrise, so the end is read from the later morning.
+export function tithiEndMs(placeId, day) {
+  const target = day.tithiIndex;
+  const month = day.month;
+  const adhika = !!day.adhika;
+  let cursor = day;
+  for (let guard = 0; guard < 4; guard += 1) {
+    const span = cursor.spans.find((item) => item.index === target && item.start <= cursor.sunrise && cursor.sunrise < item.end);
+    if (!span) return cursor.sunrise;
+    const next = getDay(placeId, addDays(cursor.iso, 1));
+    const same = next.tithiIndex === target && next.month === month && !!next.adhika === adhika;
+    if (!same || span.end < cursor.nextSunrise - 60 * 1000) return span.end;
+    cursor = next;
+  }
+  return cursor.sunrise;
+}
+
+// One muhurta is a fifteenth of the night from the previous sunset to this sunrise. Brahma muhurta ends one muhurta before sunrise.
+export function brahmaMuhurta(sunrise, previousSunset) {
+  const muhurta = (sunrise - previousSunset) / 15;
+  return { start: sunrise - 2 * muhurta, end: sunrise - muhurta };
+}
+
 export function speech(day, lipi, doubled) {
   const i = lipi === "te" ? 1 : 0;
   const uttara = day.sunRashi <= 2 || day.sunRashi >= 9;
