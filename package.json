@@ -7,7 +7,9 @@
     "build": "node src/stamp.js"
   },
   "dependencies": {
-    "@ishubhamx/panchangam-js": "^3.0.0"
+    "@ishubhamx/panchangam-js": "^3.0.0",
+    "live-server": "^1.2.2",
+    "liveserver": "^0.1.20"
   },
   "devDependencies": {
     "esbuild": "^0.25.12"

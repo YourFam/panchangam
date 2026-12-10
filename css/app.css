@@ -423,15 +423,42 @@ body.light .year-name { color: var(--saffron-deep); }
 
 .menu button:disabled { opacity: 0.55; cursor: default; }
 
-.credit {
-  margin: 0.85rem 0 0;
-  text-align: center;
+#developer { margin: 1.2rem 0 1.4rem; }
+
+.dev-name {
+  margin: 0 0 0.85rem;
+  font-size: 1.2rem;
+  font-weight: 450;
+  line-height: 1.3;
+}
+
+.dev-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.dev-company {
+  margin-top: 1.15rem;
   color: var(--soft);
   font-size: 0.85rem;
   line-height: 1.45;
 }
 
-.credit a { color: inherit; }
+.dev-company p { margin: 0; }
+
+#developer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--soft);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+#developer a:hover,
+#developer a:focus-visible { color: var(--ink); }
 
 .menu .switch { display: flex; justify-content: space-between; gap: 0.8rem; align-items: center; }
 .menu .switch strong { font-weight: 650; color: var(--saffron); }

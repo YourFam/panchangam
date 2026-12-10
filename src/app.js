@@ -94,12 +94,13 @@ function applyPanes() {
   $("menu").setAttribute("aria-expanded", menuOpen ? "true" : "false");
   const reading = state.view === "stotras" || state.view === "stotra";
   $("back").hidden = menuOpen || state.view === "day";
-  $("date-nav").hidden = menuOpen || state.view === "year" || reading;
+  $("date-nav").hidden = menuOpen || state.view === "year" || state.view === "developer" || reading;
   $("day").hidden = menuOpen || state.view !== "day";
   $("sankalp").hidden = menuOpen || state.view !== "sankalp";
   $("year").hidden = menuOpen || state.view !== "year";
   $("stotras").hidden = menuOpen || state.view !== "stotras";
   $("stotra").hidden = menuOpen || state.view !== "stotra";
+  $("developer").hidden = menuOpen || state.view !== "developer";
   document.body.classList.toggle("stotra-open", !menuOpen && state.view === "stotra");
   paintUpdate();
 }
@@ -349,7 +350,7 @@ function render() {
   else if (state.view === "sankalp") paintDay();
   else if (state.view === "stotras") paintStotraList();
   else if (state.view === "stotra") paintStotra();
-  else fillDay();
+  else if (state.view === "day") fillDay();
 }
 
 function stepStotraSize(delta) {
@@ -471,6 +472,7 @@ function bind() {
   $("go-sankalp").addEventListener("click", () => show("sankalp"));
   $("go-stotras").addEventListener("click", () => show("stotras"));
   $("go-year").addEventListener("click", () => show("year"));
+  $("go-developer").addEventListener("click", () => show("developer"));
   $("stotra-smaller").addEventListener("click", () => stepStotraSize(-1));
   $("stotra-larger").addEventListener("click", () => stepStotraSize(1));
   $("lipi").addEventListener("click", () => {
