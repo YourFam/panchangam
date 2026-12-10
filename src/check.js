@@ -1,4 +1,6 @@
+import { readFileSync } from "node:fs";
 import { GENERAL, ENGLISH, TITHI_DAYS, AVATARA } from "./lists.js";
+import { parseSlokas } from "./slokas.js";
 import {
   addDays, prepare, yearMeta, getDay, withSam, collectObservances, speech, fullText, formatClock,
   tithiEndMs, brahmaMuhurta, istIso
@@ -38,6 +40,11 @@ assert(te[0] === "పరాభవ నామ సంవత్సరే", te[0]);
 assert(te[1] === "దక్షిణాయనే", te[1]);
 assert(te[6] === "భౌమవాసరే", te[6]);
 assert(formatClock(day.sunrise).endsWith("AM"), formatClock(day.sunrise));
+
+const slokas = parseSlokas(readFileSync(new URL("./slokas.md", import.meta.url), "utf8"));
+assert(slokas.length === 11, `slokas ${slokas.length}`);
+assert(slokas[0].ref === "Bhagavad Gita 6.5" && slokas[3].ref === "Bhagavad Gita 2.3", slokas.map((s) => s.ref).join(", "));
+assert(slokas.every((s) => s.verse.includes("\n") && s.meaning.length > 40), "sloka shape");
 assert(formatClock(day.sunset).endsWith("PM"), formatClock(day.sunset));
 const tithiEnd = tithiEndMs("gurugram", day);
 assert(formatClock(tithiEnd) === "6:21 AM" && istIso(new Date(tithiEnd)) === "2026-12-09", formatClock(tithiEnd));

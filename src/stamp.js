@@ -8,8 +8,10 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const srcNames = readdirSync(path.join(root, "src"))
   .filter((name) => name.endsWith(".js") && name !== "stamp.js")
   .sort();
+const slokaMd = path.join(root, "src", "slokas.md");
 const files = [
   ...srcNames.map((name) => path.join(root, "src", name)),
+  slokaMd,
   path.join(root, "css", "app.css"),
   path.join(root, "index.html"),
   path.join(root, "sw.js")
@@ -26,5 +28,8 @@ await esbuild.build({
   format: "iife",
   outfile: "app.js",
   platform: "browser",
-  define: { BUILD_ID: JSON.stringify(id) }
+  define: {
+    BUILD_ID: JSON.stringify(id),
+    SLOKA_MARKDOWN: JSON.stringify(readFileSync(slokaMd, "utf8"))
+  }
 });
