@@ -305,17 +305,8 @@ body.light .weekday { color: #2C3D6E; }
   line-height: 1.75;
 }
 
-.sloka-kicker {
-  margin: 0.85rem 0 0.28rem;
-  color: var(--brass);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  text-align: left;
-}
-
 .sloka-gloss {
-  margin: 0;
+  margin: 0.7rem 0 0;
   color: var(--soft);
   font-family: Georgia, "Palatino Linotype", "Times New Roman", serif;
   font-size: 0.95rem;
@@ -325,9 +316,14 @@ body.light .weekday { color: #2C3D6E; }
 }
 
 .sloka-source {
-  margin: 0.4rem 0 0;
+  margin: 0.7rem 0 0;
   color: var(--brass);
   font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.sloka-source + .sloka-source {
+  margin-top: 0.2rem;
 }
 
 .list {

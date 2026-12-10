@@ -12341,7 +12341,7 @@
         if (!response.ok) return;
         const remote = (await response.text()).trim();
         if (!/^[a-f0-9]{16}$/.test(remote)) return;
-        noteUpdate(remote !== "ec31459519cefa22");
+        noteUpdate(remote !== "6c5df7f919384208");
       } catch {
       }
     })().finally(() => {
