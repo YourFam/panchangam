@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { GENERAL, ENGLISH, TITHI_DAYS, AVATARA } from "./lists.js";
-import { parseSlokas } from "./slokas.js";
+import { parseSlokas, slokaCite } from "./slokas.js";
 import {
   addDays, prepare, yearMeta, getDay, withSam, collectObservances, speech, fullText, formatClock,
   tithiEndMs, brahmaMuhurta, istIso
@@ -48,6 +48,8 @@ assert(slokas.every((s) => s.verse.includes("\n") && s.source.length > 80 && !s.
 assert(slokas[0].source.startsWith("Let a man raise himself"), slokas[0].source.slice(0, 40));
 assert(slokas[3].source.includes("Yield not to unmanliness"), "2.3 source");
 assert(slokas[10].source.includes("worshipping Him with his proper duty"), "18.46 source");
+assert(slokaCite("Bhagavad Gita 6.5", "deva") === "भगवद्गीता 6.5", slokaCite("Bhagavad Gita 6.5", "deva"));
+assert(slokaCite("Bhagavad Gita 18.46", "te") === "భగవద్గీత 18.46", slokaCite("Bhagavad Gita 18.46", "te"));
 assert(formatClock(day.sunset).endsWith("PM"), formatClock(day.sunset));
 const tithiEnd = tithiEndMs("gurugram", day);
 assert(formatClock(tithiEnd) === "6:21 AM" && istIso(new Date(tithiEnd)) === "2026-12-09", formatClock(tithiEnd));

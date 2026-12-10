@@ -24,6 +24,13 @@ const CONS = {
   "ळ": "ళ"
 };
 
+export function slokaCite(ref, lipi) {
+  const match = String(ref).match(/(\d+)\.(\d+)/);
+  if (!match) return ref;
+  const title = lipi === "te" ? "భగవద్గీత" : "भगवद्गीता";
+  return `${title} ${match[1]}.${match[2]}`;
+}
+
 export function toTelugu(text) {
   let out = "";
   const chars = [...text];

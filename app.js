@@ -11006,6 +11006,12 @@
     "\u0939": "\u0C39",
     "\u0933": "\u0C33"
   };
+  function slokaCite(ref, lipi) {
+    const match = String(ref).match(/(\d+)\.(\d+)/);
+    if (!match) return ref;
+    const title = lipi === "te" ? "\u0C2D\u0C17\u0C35\u0C26\u0C4D\u0C17\u0C40\u0C24" : "\u092D\u0917\u0935\u0926\u094D\u0917\u0940\u0924\u093E";
+    return `${title} ${match[1]}.${match[2]}`;
+  }
   function toTelugu(text) {
     let out = "";
     const chars = [...text];
@@ -12185,7 +12191,8 @@
     const sloka = slokaFor(state.iso);
     $("sloka-line").textContent = state.lipi === "te" ? toTelugu(sloka.verse) : sloka.verse;
     $("sloka-gloss").textContent = sloka.source;
-    $("sloka-source").textContent = sloka.ref;
+    $("sloka-source").lang = state.lipi === "te" ? "te" : "sa";
+    $("sloka-source").textContent = `- ${slokaCite(sloka.ref, state.lipi)}`;
   }
   function paintRows(target, rows, withWhen) {
     target.replaceChildren();
@@ -12341,7 +12348,7 @@
         if (!response.ok) return;
         const remote = (await response.text()).trim();
         if (!/^[a-f0-9]{16}$/.test(remote)) return;
-        noteUpdate(remote !== "6c5df7f919384208");
+        noteUpdate(remote !== "1db0b1f59e03917a");
       } catch {
       }
     })().finally(() => {

@@ -1,5 +1,5 @@
 import { STOTRAS } from "./stotras.js";
-import { slokaFor, toTelugu } from "./slokas.js";
+import { slokaCite, slokaFor, toTelugu } from "./slokas.js";
 import { PLACES, TYPES, WEEKDAYS } from "./words.js";
 import {
   prepare, speech, fullText, moonPhase, formatDate, formatClock, loadYear,
@@ -235,7 +235,8 @@ function paintSloka() {
   const sloka = slokaFor(state.iso);
   $("sloka-line").textContent = state.lipi === "te" ? toTelugu(sloka.verse) : sloka.verse;
   $("sloka-gloss").textContent = sloka.source;
-  $("sloka-source").textContent = sloka.ref;
+  $("sloka-source").lang = state.lipi === "te" ? "te" : "sa";
+  $("sloka-source").textContent = `- ${slokaCite(sloka.ref, state.lipi)}`;
 }
 
 function paintRows(target, rows, withWhen) {
