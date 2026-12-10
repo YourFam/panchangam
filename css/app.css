@@ -129,7 +129,7 @@ select {
   padding: 0.08rem;
 }
 
-.date-nav .step { padding: 0.38rem; }
+.date-nav .step, .year-head .step { padding: 0.38rem; }
 
 .update-banner {
   margin: 0.85rem 0 0;
