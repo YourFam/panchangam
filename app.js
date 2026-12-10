@@ -11028,57 +11028,57 @@
     {
       ref: "Bhagavad Gita 6.5",
       verse: "\u0909\u0926\u094D\u0927\u0930\u0947\u0926\u093E\u0924\u094D\u092E\u0928\u093E\u0924\u094D\u092E\u093E\u0928\u0902 \u0928\u093E\u0924\u094D\u092E\u093E\u0928\u092E\u0935\u0938\u093E\u0926\u092F\u0947\u0924\u094D \u0964\n\u0906\u0924\u094D\u092E\u0948\u0935 \u0939\u094D\u092F\u093E\u0924\u094D\u092E\u0928\u094B \u092C\u0928\u094D\u0927\u0941\u0930\u093E\u0924\u094D\u092E\u0948\u0935 \u0930\u093F\u092A\u0941\u0930\u093E\u0924\u094D\u092E\u0928\u0903 \u0965",
-      meaning: "Lift yourself by yourself. Do not let yourself sink. You alone are your friend, and you alone are your enemy."
+      meaning: "The lifting has to be done by you, and so does the sinking. No one else raises you, and no one else is the hand pulling you under. Take your own side and you find you were the friend. Go slack and blame the day, and you meet yourself as the enemy. The morning is decided by which of those two you put in charge."
     },
     {
       ref: "Bhagavad Gita 6.6",
       verse: "\u092C\u0928\u094D\u0927\u0941\u0930\u093E\u0924\u094D\u092E\u093E\u0924\u094D\u092E\u0928\u0938\u094D\u0924\u0938\u094D\u092F \u092F\u0947\u0928\u093E\u0924\u094D\u092E\u0948\u0935\u093E\u0924\u094D\u092E\u0928\u093E \u091C\u093F\u0924\u0903 \u0964\n\u0905\u0928\u093E\u0924\u094D\u092E\u0928\u0938\u094D\u0924\u0941 \u0936\u0924\u094D\u0930\u0941\u0924\u094D\u0935\u0947 \u0935\u0930\u094D\u0924\u0947\u0924\u093E\u0924\u094D\u092E\u0948\u0935 \u0936\u0924\u094D\u0930\u0941\u0935\u0924\u094D \u0965",
-      meaning: "The self is a friend to the one who has mastered himself. For the one who has not, the self stands as an enemy."
+      meaning: "Mastery decides which face the self wears. Win yourself, and you have a friend beside you for the rest of the work: the mind obeys, the next hour is available. Fail to win yourself, and an enemy answers to your name. It delays, argues, and undoes the thing you just decided. There is no third person in this fight."
     },
     {
       ref: "Bhagavad Gita 6.26",
       verse: "\u092F\u0924\u094B \u092F\u0924\u094B \u0928\u093F\u0936\u094D\u091A\u0930\u0924\u093F \u092E\u0928\u0936\u094D\u091A\u091E\u094D\u091A\u0932\u092E\u0938\u094D\u0925\u093F\u0930\u092E\u094D \u0964\n\u0924\u0924\u0938\u094D\u0924\u0924\u094B \u0928\u093F\u092F\u092E\u094D\u092F\u0948\u0924\u0926\u093E\u0924\u094D\u092E\u0928\u094D\u092F\u0947\u0935 \u0935\u0936\u0902 \u0928\u092F\u0947\u0924\u094D \u0965",
-      meaning: "Wherever the restless, unsteady mind runs, draw it back from there and bring it under your own sway."
+      meaning: "The mind will leave. It is restless, and it runs to places that are not the work. You are not asked for a mind that never moves. You are asked to notice where it went and to lead it back from that exact place, home into yourself. The practice is the return. A mind caught and brought back is a mind under your sway."
     },
     {
       ref: "Bhagavad Gita 2.3",
       verse: "\u0915\u094D\u0932\u0948\u092C\u094D\u092F\u0902 \u092E\u093E \u0938\u094D\u092E \u0917\u092E\u0903 \u092A\u093E\u0930\u094D\u0925 \u0928\u0948\u0924\u0924\u094D\u0924\u094D\u0935\u092F\u094D\u092F\u0941\u092A\u092A\u0926\u094D\u092F\u0924\u0947 \u0964\n\u0915\u094D\u0937\u0941\u0926\u094D\u0930\u0902 \u0939\u0943\u0926\u092F\u0926\u094C\u0930\u094D\u092C\u0932\u094D\u092F\u0902 \u0924\u094D\u092F\u0915\u094D\u0924\u094D\u0935\u094B\u0924\u094D\u0924\u093F\u0937\u094D\u0920 \u092A\u0930\u0928\u094D\u0924\u092A \u0965",
-      meaning: "Do not give way to weakness, Arjuna. It does not suit you. Cast off this small faintness of heart and stand up."
+      meaning: "Krishna does not comfort him. He calls the collapse a small faintness of heart, and he says it does not belong on Arjuna. The name he uses while Arjuna is still sitting is scorcher of foes. Grief has dressed itself up as depth. It is a shrinking. Throw it off and stand up. The day begins when you are on your feet."
     },
     {
       ref: "Bhagavad Gita 2.50",
       verse: "\u092C\u0941\u0926\u094D\u0927\u093F\u092F\u0941\u0915\u094D\u0924\u094B \u091C\u0939\u093E\u0924\u0940\u0939 \u0909\u092D\u0947 \u0938\u0941\u0915\u0943\u0924\u0926\u0941\u0937\u094D\u0915\u0943\u0924\u0947 \u0964\n\u0924\u0938\u094D\u092E\u093E\u0926\u094D\u092F\u094B\u0917\u093E\u092F \u092F\u0941\u091C\u094D\u092F\u0938\u094D\u0935 \u092F\u094B\u0917\u0903 \u0915\u0930\u094D\u092E\u0938\u0941 \u0915\u094C\u0936\u0932\u092E\u094D \u0965",
-      meaning: "The person of steady mind leaves both good deeds and bad deeds behind. Set yourself to yoga. Yoga is skill in the work."
+      meaning: "The person whose mind is yoked can work hard and walk away wearing neither a medal nor a guilt. Both stick, and both make the next action clumsy. Yoga here is that skill: the work done so cleanly that the glow of merit and the stain of fault do not stay in the hand. Set yourself to the work in that spirit. Cleverness is a poor substitute for it."
     },
     {
       ref: "Bhagavad Gita 3.4",
       verse: "\u0928 \u0915\u0930\u094D\u092E\u0923\u093E\u092E\u0928\u093E\u0930\u092E\u094D\u092D\u093E\u0928\u094D\u0928\u0948\u0937\u094D\u0915\u0930\u094D\u092E\u094D\u092F\u0902 \u092A\u0941\u0930\u0941\u0937\u094B\u093D\u0936\u094D\u0928\u0941\u0924\u0947 \u0964\n\u0928 \u091A \u0938\u0902\u0928\u094D\u092F\u0938\u0928\u093E\u0926\u0947\u0935 \u0938\u093F\u0926\u094D\u0927\u093F\u0902 \u0938\u092E\u0927\u093F\u0917\u091A\u094D\u091B\u0924\u093F \u0965",
-      meaning: "A person does not reach freedom by refusing to begin the work, nor does he reach perfection by renunciation alone."
+      meaning: "The still state beyond compulsive action is not reached by never starting, and perfection is not reached by announcing that you have renounced. Both feel like height. What has not been begun cannot ripen. The way through is a work you actually start."
     },
     {
       ref: "Bhagavad Gita 3.8",
       verse: "\u0928\u093F\u092F\u0924\u0902 \u0915\u0941\u0930\u0941 \u0915\u0930\u094D\u092E \u0924\u094D\u0935\u0902 \u0915\u0930\u094D\u092E \u091C\u094D\u092F\u093E\u092F\u094B \u0939\u094D\u092F\u0915\u0930\u094D\u092E\u0923\u0903 \u0964\n\u0936\u0930\u0940\u0930\u092F\u093E\u0924\u094D\u0930\u093E\u092A\u093F \u091A \u0924\u0947 \u0928 \u092A\u094D\u0930\u0938\u093F\u0926\u094D\u0927\u094D\u092F\u0947\u0926\u0915\u0930\u094D\u092E\u0923\u0903 \u0965",
-      meaning: "Do the work that is yours. Action is better than doing nothing. Even the keeping of the body fails without work."
+      meaning: "Do the work that is already yours, the one allotted, not the one you happen to feel like. Action stands higher than a proud doing of nothing. Even the carrying of the body through a day fails when you will not act: food, place, the simple fact of standing. The refusal that feels lofty fails that smallest test first. Begin. The rest of the teaching assumes you have."
     },
     {
       ref: "Bhagavad Gita 3.7",
       verse: "\u092F\u0938\u094D\u0924\u094D\u0935\u093F\u0928\u094D\u0926\u094D\u0930\u093F\u092F\u093E\u0923\u093F \u092E\u0928\u0938\u093E \u0928\u093F\u092F\u092E\u094D\u092F\u093E\u0930\u092D\u0924\u0947\u093D\u0930\u094D\u091C\u0941\u0928 \u0964\n\u0915\u0930\u094D\u092E\u0947\u0928\u094D\u0926\u094D\u0930\u093F\u092F\u0948\u0903 \u0915\u0930\u094D\u092E\u092F\u094B\u0917\u092E\u0938\u0915\u094D\u0924\u0903 \u0938 \u0935\u093F\u0936\u093F\u0937\u094D\u092F\u0924\u0947 \u0965",
-      meaning: "He who holds the senses with the mind and sets the organs of action to their work, without clinging, excels."
+      meaning: "Hold the senses in with the mind, and then begin. The one who excels uses his hands, his speech, his feet, and he does not clutch at what the work pays him. Restraint and action are one motion. The senses are kept from running him, and they are not used as a reason to sit still. Unclinging, and in the work: that is the man this verse sets above the others."
     },
     {
       ref: "Bhagavad Gita 3.20",
       verse: "\u0915\u0930\u094D\u092E\u0923\u0948\u0935 \u0939\u093F \u0938\u0902\u0938\u093F\u0926\u094D\u0927\u093F\u092E\u093E\u0938\u094D\u0925\u093F\u0924\u093E \u091C\u0928\u0915\u093E\u0926\u092F\u0903 \u0964\n\u0932\u094B\u0915\u0938\u0919\u094D\u0917\u094D\u0930\u0939\u092E\u0947\u0935\u093E\u092A\u093F \u0938\u092E\u094D\u092A\u0936\u094D\u092F\u0928\u094D\u0915\u0930\u094D\u0924\u0941\u092E\u0930\u094D\u0939\u0938\u093F \u0965",
-      meaning: "Janaka and others reached perfection by work alone. You too should act, seeing that the work holds the world together."
+      meaning: "Janaka reached the end by ruling, not by leaving the kingdom. Perfection met him inside the work of a king. The order then widens. Act also because a world is held together by people who do their work where others can see it. When a capable person stops, the stopping spreads. Do the work with both in view: your own completion, and the holding of the world."
     },
     {
       ref: "Bhagavad Gita 3.35",
       verse: "\u0936\u094D\u0930\u0947\u092F\u093E\u0928\u094D\u0938\u094D\u0935\u0927\u0930\u094D\u092E\u094B \u0935\u093F\u0917\u0941\u0923\u0903 \u092A\u0930\u0927\u0930\u094D\u092E\u093E\u0924\u094D\u0938\u094D\u0935\u0928\u0941\u0937\u094D\u0920\u093F\u0924\u093E\u0924\u094D \u0964\n\u0938\u094D\u0935\u0927\u0930\u094D\u092E\u0947 \u0928\u093F\u0927\u0928\u0902 \u0936\u094D\u0930\u0947\u092F\u0903 \u092A\u0930\u0927\u0930\u094D\u092E\u094B \u092D\u092F\u093E\u0935\u0939\u0903 \u0965",
-      meaning: "Better your own duty, done poorly, than another\u2019s duty done well. Death in your own duty is better. Another\u2019s duty brings danger."
+      meaning: "Your own work, done poorly, is still the better path. Another person's work, finished and praised, is the dangerous one. It looks like excellence, and it takes you off your own ground. Better to fall while doing what is yours than to shine in a life you borrowed. A duty that is not yours does not shelter you. It leaves you exposed. Stay with the work that has your name on it."
     },
     {
       ref: "Bhagavad Gita 18.46",
       verse: "\u092F\u0924\u0903 \u092A\u094D\u0930\u0935\u0943\u0924\u094D\u0924\u093F\u0930\u094D\u092D\u0942\u0924\u093E\u0928\u093E\u0902 \u092F\u0947\u0928 \u0938\u0930\u094D\u0935\u092E\u093F\u0926\u0902 \u0924\u0924\u092E\u094D \u0964\n\u0938\u094D\u0935\u0915\u0930\u094D\u092E\u0923\u093E \u0924\u092E\u092D\u094D\u092F\u0930\u094D\u091A\u094D\u092F \u0938\u093F\u0926\u094D\u0927\u093F\u0902 \u0935\u093F\u0928\u094D\u0926\u0924\u093F \u092E\u093E\u0928\u0935\u0903 \u0965",
-      meaning: "Worship, through your own work, the one from whom all beings come and by whom all this is spread. That is how a person reaches perfection."
+      meaning: "There is one from whom every being sets out, and by whom all this is spread through. You reach perfection by worshipping that one through your own work. The worship is not a rite kept beside the job. The job is the rite. What your hands are already given to do, done toward that source, is the way across. Perfection meets you inside the work."
     }
   ];
   function slokaFor(iso) {
@@ -12371,7 +12371,7 @@
         if (!response.ok) return;
         const remote = (await response.text()).trim();
         if (!/^[a-f0-9]{16}$/.test(remote)) return;
-        noteUpdate(remote !== "cbdc38ae6ec874c9");
+        noteUpdate(remote !== "7d85d24eace9b532");
       } catch {
       }
     })().finally(() => {
