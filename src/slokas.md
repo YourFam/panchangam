@@ -7,74 +7,74 @@ A heading is the citation. Under it, the Sanskrit. Then a blank line. Then the E
 उद्धरेदात्मनात्मानं नात्मानमवसादयेत् ।
 आत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः ॥
 
-The lifting has to be done by you, and so does the sinking. No one else raises you, and no one else is the hand pulling you under. Take your own side and you find you were the friend. Go slack and blame the day, and you meet yourself as the enemy. The morning is decided by which of those two you put in charge.
+Nobody is coming to pull you up, and nobody is pushing you down. You are the one lifting yourself, and you are the one sinking yourself. Back yourself up and get moving, and you become your own best friend. Make excuses and feel sorry for yourself, and you become your own worst enemy. Your morning depends on which side of yourself you listen to.
 
 # Bhagavad Gita 6.6
 
 बन्धुरात्मात्मनस्तस्य येनात्मैवात्मना जितः ।
 अनात्मनस्तु शत्रुत्वे वर्तेतात्मैव शत्रुवत् ॥
 
-Mastery decides which face the self wears. Win yourself, and you have a friend beside you for the rest of the work: the mind obeys, the next hour is available. Fail to win yourself, and an enemy answers to your name. It delays, argues, and undoes the thing you just decided. There is no third person in this fight.
+Get control over yourself and you have a loyal helper inside you—a mind that stays focused and does what you decide. Lose control over yourself and an enemy lives in your own head, delaying you, arguing with you, and ruining what you just planned. There is no outside villain to blame. Take charge of your own mind.
 
 # Bhagavad Gita 6.26
 
 यतो यतो निश्चरति मनश्चञ्चलमस्थिरम् ।
 ततस्ततो नियम्यैतदात्मन्येव वशं नयेत् ॥
 
-The mind will leave. It is restless, and it runs to places that are not the work. You are not asked for a mind that never moves. You are asked to notice where it went and to lead it back from that exact place, home into yourself. The practice is the return. A mind caught and brought back is a mind under your sway.
+Your mind is restless and it will wander into random thoughts, worries, and distractions instead of your work. Nobody expects your mind to never move. The real skill is noticing where it drifted, pulling it back right from there, and bringing it back to yourself and your task. Every time you bring it back, you get stronger. Train your mind to serve your work.
 
 # Bhagavad Gita 2.3
 
 क्लैब्यं मा स्म गमः पार्थ नैतत्त्वय्युपपद्यते ।
 क्षुद्रं हृदयदौर्बल्यं त्यक्त्वोत्तिष्ठ परन्तप ॥
 
-Krishna does not comfort him. He calls the collapse a small faintness of heart, and he says it does not belong on Arjuna. The name he uses while Arjuna is still sitting is scorcher of foes. Grief has dressed itself up as depth. It is a shrinking. Throw it off and stand up. The day begins when you are on your feet.
+Krishna does not baby Arjuna when he is breaking down. He calls that weak feeling small and says it does not suit a fighter who defeats his enemies. Do not call quitting or feeling heavy "being deep"—it is just giving up. Shake off that weakness, stand up, and act like who you are. Your day starts when you stand up and get to work.
 
 # Bhagavad Gita 2.50
 
 बुद्धियुक्तो जहातीह उभे सुकृतदुष्कृते ।
 तस्माद्योगाय युज्यस्व योगः कर्मसु कौशलम् ॥
 
-The person whose mind is yoked can work hard and walk away wearing neither a medal nor a guilt. Both stick, and both make the next action clumsy. Yoga here is that skill: the work done so cleanly that the glow of merit and the stain of fault do not stay in the hand. Set yourself to the work in that spirit. Cleverness is a poor substitute for it.
+Put your full mind into the work without getting stuck on praise or guilt. Chasing compliments makes you weak, and holding onto regret slows you down. Real skill here is doing your work cleanly and steadily so neither praise nor blame throws you off. Bring that sharp focus to what you do today.
 
 # Bhagavad Gita 3.4
 
 न कर्मणामनारम्भान्नैष्कर्म्यं पुरुषोऽश्नुते ।
 न च संन्यसनादेव सिद्धिं समधिगच्छति ॥
 
-The still state beyond compulsive action is not reached by never starting, and perfection is not reached by announcing that you have renounced. Both feel like height. What has not been begun cannot ripen. The way through is a work you actually start.
+You do not reach peace or mastery just by sitting idle or saying you have "given up" worldly things. Talking big about letting go while doing nothing is still just stalling. Nothing grows if you never start. Stop overthinking, take the first step, and begin.
 
 # Bhagavad Gita 3.8
 
 नियतं कुरु कर्म त्वं कर्म ज्यायो ह्यकर्मणः ।
 शरीरयात्रापि च ते न प्रसिद्ध्येदकर्मणः ॥
 
-Do the work that is already yours, the one allotted, not the one you happen to feel like. Action stands higher than a proud doing of nothing. Even the carrying of the body through a day fails when you will not act: food, place, the simple fact of standing. The refusal that feels lofty fails that smallest test first. Begin. The rest of the teaching assumes you have.
+Do the work that is actually yours to do, not just the easy or fun things you feel like doing. Taking action is always better than sitting around doing nothing. Even basic daily survival—eating, staying put, getting through the day—breaks down if you refuse to act. Stop making excuses, step up, and start moving.
 
 # Bhagavad Gita 3.7
 
 यस्त्विन्द्रियाणि मनसा नियम्यारभतेऽर्जुन ।
 कर्मेन्द्रियैः कर्मयोगमसक्तः स विशिष्यते ॥
 
-Hold the senses in with the mind, and then begin. The one who excels uses his hands, his speech, his feet, and he does not clutch at what the work pays him. Restraint and action are one motion. The senses are kept from running him, and they are not used as a reason to sit still. Unclinging, and in the work: that is the man this verse sets above the others.
+Control your senses with your mind, and then start working. Put your hands, words, and energy into the job without getting addicted to the reward or losing control. Self-control and action work together. Do not let cravings run your life, and do not use self-control as an excuse to sit still. Work hard without clinging—that is what makes someone stand out.
 
 # Bhagavad Gita 3.20
 
 कर्मणैव हि संसिद्धिमास्थिता जनकादयः ।
 लोकसङ्ग्रहमेवापि सम्पश्यन्कर्तुमर्हसि ॥
 
-Janaka reached the end by ruling, not by leaving the kingdom. Perfection met him inside the work of a king. The order then widens. Act also because a world is held together by people who do their work where others can see it. When a capable person stops, the stopping spreads. Do the work with both in view: your own completion, and the holding of the world.
+King Janaka reached high spiritual growth not by leaving his kingdom, but by doing his duty as a king. You can reach your best right inside your everyday responsibilities. Also think about the bigger picture: people look at how capable people act. When capable people quit, others lose heart too. Do your work well for your own growth and to keep things steady around you.
 
 # Bhagavad Gita 3.35
 
 श्रेयान्स्वधर्मो विगुणः परधर्मात्स्वनुष्ठितात् ।
 स्वधर्मे निधनं श्रेयः परधर्मो भयावहः ॥
 
-Your own work, done poorly, is still the better path. Another person's work, finished and praised, is the dangerous one. It looks like excellence, and it takes you off your own ground. Better to fall while doing what is yours than to shine in a life you borrowed. A duty that is not yours does not shelter you. It leaves you exposed. Stay with the work that has your name on it.
+Doing your own work, even imperfectly, is better than doing someone else's work well. Copycatting someone else's path pulls you away from your real strengths and puts you in trouble when things get tough. It is better to fail while doing what belongs to you than to succeed in a life meant for someone else. Stick to the work that is truly yours.
 
 # Bhagavad Gita 18.46
 
 यतः प्रवृत्तिर्भूतानां येन सर्वमिदं ततम् ।
 स्वकर्मणा तमभ्यर्च्य सिद्धिं विन्दति मानवः ॥
 
-There is one from whom every being sets out, and by whom all this is spread through. You reach perfection by worshipping that one through your own work. The worship is not a rite kept beside the job. The job is the rite. What your hands are already given to do, done toward that source, is the way across. Perfection meets you inside the work.
+On the battlefield of Kurukshetra, Krishna tells Arjuna that every living thing comes from one source, and that same life-force fills everything. You reach mastery by worshipping that source through your own work. Worship does not have to be a separate ritual—your work itself can be your offering. When your mood drops or things get hard, anchor yourself in that source and do your honest work with devotion. That is how you grow and succeed.

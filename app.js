@@ -11039,7 +11039,86 @@
       return { ref, verse, meaning };
     });
   }
-  var source = true ? "The app reads this file. Each piece below is one morning, in this order. The day walks the list and then starts again.\n\nA heading is the citation. Under it, the Sanskrit. Then a blank line. Then the English.\n\n# Bhagavad Gita 6.5\n\n\u0909\u0926\u094D\u0927\u0930\u0947\u0926\u093E\u0924\u094D\u092E\u0928\u093E\u0924\u094D\u092E\u093E\u0928\u0902 \u0928\u093E\u0924\u094D\u092E\u093E\u0928\u092E\u0935\u0938\u093E\u0926\u092F\u0947\u0924\u094D \u0964\n\u0906\u0924\u094D\u092E\u0948\u0935 \u0939\u094D\u092F\u093E\u0924\u094D\u092E\u0928\u094B \u092C\u0928\u094D\u0927\u0941\u0930\u093E\u0924\u094D\u092E\u0948\u0935 \u0930\u093F\u092A\u0941\u0930\u093E\u0924\u094D\u092E\u0928\u0903 \u0965\n\nThe lifting has to be done by you, and so does the sinking. No one else raises you, and no one else is the hand pulling you under. Take your own side and you find you were the friend. Go slack and blame the day, and you meet yourself as the enemy. The morning is decided by which of those two you put in charge.\n\n# Bhagavad Gita 6.6\n\n\u092C\u0928\u094D\u0927\u0941\u0930\u093E\u0924\u094D\u092E\u093E\u0924\u094D\u092E\u0928\u0938\u094D\u0924\u0938\u094D\u092F \u092F\u0947\u0928\u093E\u0924\u094D\u092E\u0948\u0935\u093E\u0924\u094D\u092E\u0928\u093E \u091C\u093F\u0924\u0903 \u0964\n\u0905\u0928\u093E\u0924\u094D\u092E\u0928\u0938\u094D\u0924\u0941 \u0936\u0924\u094D\u0930\u0941\u0924\u094D\u0935\u0947 \u0935\u0930\u094D\u0924\u0947\u0924\u093E\u0924\u094D\u092E\u0948\u0935 \u0936\u0924\u094D\u0930\u0941\u0935\u0924\u094D \u0965\n\nMastery decides which face the self wears. Win yourself, and you have a friend beside you for the rest of the work: the mind obeys, the next hour is available. Fail to win yourself, and an enemy answers to your name. It delays, argues, and undoes the thing you just decided. There is no third person in this fight.\n\n# Bhagavad Gita 6.26\n\n\u092F\u0924\u094B \u092F\u0924\u094B \u0928\u093F\u0936\u094D\u091A\u0930\u0924\u093F \u092E\u0928\u0936\u094D\u091A\u091E\u094D\u091A\u0932\u092E\u0938\u094D\u0925\u093F\u0930\u092E\u094D \u0964\n\u0924\u0924\u0938\u094D\u0924\u0924\u094B \u0928\u093F\u092F\u092E\u094D\u092F\u0948\u0924\u0926\u093E\u0924\u094D\u092E\u0928\u094D\u092F\u0947\u0935 \u0935\u0936\u0902 \u0928\u092F\u0947\u0924\u094D \u0965\n\nThe mind will leave. It is restless, and it runs to places that are not the work. You are not asked for a mind that never moves. You are asked to notice where it went and to lead it back from that exact place, home into yourself. The practice is the return. A mind caught and brought back is a mind under your sway.\n\n# Bhagavad Gita 2.3\n\n\u0915\u094D\u0932\u0948\u092C\u094D\u092F\u0902 \u092E\u093E \u0938\u094D\u092E \u0917\u092E\u0903 \u092A\u093E\u0930\u094D\u0925 \u0928\u0948\u0924\u0924\u094D\u0924\u094D\u0935\u092F\u094D\u092F\u0941\u092A\u092A\u0926\u094D\u092F\u0924\u0947 \u0964\n\u0915\u094D\u0937\u0941\u0926\u094D\u0930\u0902 \u0939\u0943\u0926\u092F\u0926\u094C\u0930\u094D\u092C\u0932\u094D\u092F\u0902 \u0924\u094D\u092F\u0915\u094D\u0924\u094D\u0935\u094B\u0924\u094D\u0924\u093F\u0937\u094D\u0920 \u092A\u0930\u0928\u094D\u0924\u092A \u0965\n\nKrishna does not comfort him. He calls the collapse a small faintness of heart, and he says it does not belong on Arjuna. The name he uses while Arjuna is still sitting is scorcher of foes. Grief has dressed itself up as depth. It is a shrinking. Throw it off and stand up. The day begins when you are on your feet.\n\n# Bhagavad Gita 2.50\n\n\u092C\u0941\u0926\u094D\u0927\u093F\u092F\u0941\u0915\u094D\u0924\u094B \u091C\u0939\u093E\u0924\u0940\u0939 \u0909\u092D\u0947 \u0938\u0941\u0915\u0943\u0924\u0926\u0941\u0937\u094D\u0915\u0943\u0924\u0947 \u0964\n\u0924\u0938\u094D\u092E\u093E\u0926\u094D\u092F\u094B\u0917\u093E\u092F \u092F\u0941\u091C\u094D\u092F\u0938\u094D\u0935 \u092F\u094B\u0917\u0903 \u0915\u0930\u094D\u092E\u0938\u0941 \u0915\u094C\u0936\u0932\u092E\u094D \u0965\n\nThe person whose mind is yoked can work hard and walk away wearing neither a medal nor a guilt. Both stick, and both make the next action clumsy. Yoga here is that skill: the work done so cleanly that the glow of merit and the stain of fault do not stay in the hand. Set yourself to the work in that spirit. Cleverness is a poor substitute for it.\n\n# Bhagavad Gita 3.4\n\n\u0928 \u0915\u0930\u094D\u092E\u0923\u093E\u092E\u0928\u093E\u0930\u092E\u094D\u092D\u093E\u0928\u094D\u0928\u0948\u0937\u094D\u0915\u0930\u094D\u092E\u094D\u092F\u0902 \u092A\u0941\u0930\u0941\u0937\u094B\u093D\u0936\u094D\u0928\u0941\u0924\u0947 \u0964\n\u0928 \u091A \u0938\u0902\u0928\u094D\u092F\u0938\u0928\u093E\u0926\u0947\u0935 \u0938\u093F\u0926\u094D\u0927\u093F\u0902 \u0938\u092E\u0927\u093F\u0917\u091A\u094D\u091B\u0924\u093F \u0965\n\nThe still state beyond compulsive action is not reached by never starting, and perfection is not reached by announcing that you have renounced. Both feel like height. What has not been begun cannot ripen. The way through is a work you actually start.\n\n# Bhagavad Gita 3.8\n\n\u0928\u093F\u092F\u0924\u0902 \u0915\u0941\u0930\u0941 \u0915\u0930\u094D\u092E \u0924\u094D\u0935\u0902 \u0915\u0930\u094D\u092E \u091C\u094D\u092F\u093E\u092F\u094B \u0939\u094D\u092F\u0915\u0930\u094D\u092E\u0923\u0903 \u0964\n\u0936\u0930\u0940\u0930\u092F\u093E\u0924\u094D\u0930\u093E\u092A\u093F \u091A \u0924\u0947 \u0928 \u092A\u094D\u0930\u0938\u093F\u0926\u094D\u0927\u094D\u092F\u0947\u0926\u0915\u0930\u094D\u092E\u0923\u0903 \u0965\n\nDo the work that is already yours, the one allotted, not the one you happen to feel like. Action stands higher than a proud doing of nothing. Even the carrying of the body through a day fails when you will not act: food, place, the simple fact of standing. The refusal that feels lofty fails that smallest test first. Begin. The rest of the teaching assumes you have.\n\n# Bhagavad Gita 3.7\n\n\u092F\u0938\u094D\u0924\u094D\u0935\u093F\u0928\u094D\u0926\u094D\u0930\u093F\u092F\u093E\u0923\u093F \u092E\u0928\u0938\u093E \u0928\u093F\u092F\u092E\u094D\u092F\u093E\u0930\u092D\u0924\u0947\u093D\u0930\u094D\u091C\u0941\u0928 \u0964\n\u0915\u0930\u094D\u092E\u0947\u0928\u094D\u0926\u094D\u0930\u093F\u092F\u0948\u0903 \u0915\u0930\u094D\u092E\u092F\u094B\u0917\u092E\u0938\u0915\u094D\u0924\u0903 \u0938 \u0935\u093F\u0936\u093F\u0937\u094D\u092F\u0924\u0947 \u0965\n\nHold the senses in with the mind, and then begin. The one who excels uses his hands, his speech, his feet, and he does not clutch at what the work pays him. Restraint and action are one motion. The senses are kept from running him, and they are not used as a reason to sit still. Unclinging, and in the work: that is the man this verse sets above the others.\n\n# Bhagavad Gita 3.20\n\n\u0915\u0930\u094D\u092E\u0923\u0948\u0935 \u0939\u093F \u0938\u0902\u0938\u093F\u0926\u094D\u0927\u093F\u092E\u093E\u0938\u094D\u0925\u093F\u0924\u093E \u091C\u0928\u0915\u093E\u0926\u092F\u0903 \u0964\n\u0932\u094B\u0915\u0938\u0919\u094D\u0917\u094D\u0930\u0939\u092E\u0947\u0935\u093E\u092A\u093F \u0938\u092E\u094D\u092A\u0936\u094D\u092F\u0928\u094D\u0915\u0930\u094D\u0924\u0941\u092E\u0930\u094D\u0939\u0938\u093F \u0965\n\nJanaka reached the end by ruling, not by leaving the kingdom. Perfection met him inside the work of a king. The order then widens. Act also because a world is held together by people who do their work where others can see it. When a capable person stops, the stopping spreads. Do the work with both in view: your own completion, and the holding of the world.\n\n# Bhagavad Gita 3.35\n\n\u0936\u094D\u0930\u0947\u092F\u093E\u0928\u094D\u0938\u094D\u0935\u0927\u0930\u094D\u092E\u094B \u0935\u093F\u0917\u0941\u0923\u0903 \u092A\u0930\u0927\u0930\u094D\u092E\u093E\u0924\u094D\u0938\u094D\u0935\u0928\u0941\u0937\u094D\u0920\u093F\u0924\u093E\u0924\u094D \u0964\n\u0938\u094D\u0935\u0927\u0930\u094D\u092E\u0947 \u0928\u093F\u0927\u0928\u0902 \u0936\u094D\u0930\u0947\u092F\u0903 \u092A\u0930\u0927\u0930\u094D\u092E\u094B \u092D\u092F\u093E\u0935\u0939\u0903 \u0965\n\nYour own work, done poorly, is still the better path. Another person's work, finished and praised, is the dangerous one. It looks like excellence, and it takes you off your own ground. Better to fall while doing what is yours than to shine in a life you borrowed. A duty that is not yours does not shelter you. It leaves you exposed. Stay with the work that has your name on it.\n\n# Bhagavad Gita 18.46\n\n\u092F\u0924\u0903 \u092A\u094D\u0930\u0935\u0943\u0924\u094D\u0924\u093F\u0930\u094D\u092D\u0942\u0924\u093E\u0928\u093E\u0902 \u092F\u0947\u0928 \u0938\u0930\u094D\u0935\u092E\u093F\u0926\u0902 \u0924\u0924\u092E\u094D \u0964\n\u0938\u094D\u0935\u0915\u0930\u094D\u092E\u0923\u093E \u0924\u092E\u092D\u094D\u092F\u0930\u094D\u091A\u094D\u092F \u0938\u093F\u0926\u094D\u0927\u093F\u0902 \u0935\u093F\u0928\u094D\u0926\u0924\u093F \u092E\u093E\u0928\u0935\u0903 \u0965\n\nThere is one from whom every being sets out, and by whom all this is spread through. You reach perfection by worshipping that one through your own work. The worship is not a rite kept beside the job. The job is the rite. What your hands are already given to do, done toward that source, is the way across. Perfection meets you inside the work.\n" : "";
+  var source = true ? `The app reads this file. Each piece below is one morning, in this order. The day walks the list and then starts again.
+
+A heading is the citation. Under it, the Sanskrit. Then a blank line. Then the English.
+
+# Bhagavad Gita 6.5
+
+\u0909\u0926\u094D\u0927\u0930\u0947\u0926\u093E\u0924\u094D\u092E\u0928\u093E\u0924\u094D\u092E\u093E\u0928\u0902 \u0928\u093E\u0924\u094D\u092E\u093E\u0928\u092E\u0935\u0938\u093E\u0926\u092F\u0947\u0924\u094D \u0964
+\u0906\u0924\u094D\u092E\u0948\u0935 \u0939\u094D\u092F\u093E\u0924\u094D\u092E\u0928\u094B \u092C\u0928\u094D\u0927\u0941\u0930\u093E\u0924\u094D\u092E\u0948\u0935 \u0930\u093F\u092A\u0941\u0930\u093E\u0924\u094D\u092E\u0928\u0903 \u0965
+
+Nobody is coming to pull you up, and nobody is pushing you down. You are the one lifting yourself, and you are the one sinking yourself. Back yourself up and get moving, and you become your own best friend. Make excuses and feel sorry for yourself, and you become your own worst enemy. Your morning depends on which side of yourself you listen to.
+
+# Bhagavad Gita 6.6
+
+\u092C\u0928\u094D\u0927\u0941\u0930\u093E\u0924\u094D\u092E\u093E\u0924\u094D\u092E\u0928\u0938\u094D\u0924\u0938\u094D\u092F \u092F\u0947\u0928\u093E\u0924\u094D\u092E\u0948\u0935\u093E\u0924\u094D\u092E\u0928\u093E \u091C\u093F\u0924\u0903 \u0964
+\u0905\u0928\u093E\u0924\u094D\u092E\u0928\u0938\u094D\u0924\u0941 \u0936\u0924\u094D\u0930\u0941\u0924\u094D\u0935\u0947 \u0935\u0930\u094D\u0924\u0947\u0924\u093E\u0924\u094D\u092E\u0948\u0935 \u0936\u0924\u094D\u0930\u0941\u0935\u0924\u094D \u0965
+
+Get control over yourself and you have a loyal helper inside you\u2014a mind that stays focused and does what you decide. Lose control over yourself and an enemy lives in your own head, delaying you, arguing with you, and ruining what you just planned. There is no outside villain to blame. Take charge of your own mind.
+
+# Bhagavad Gita 6.26
+
+\u092F\u0924\u094B \u092F\u0924\u094B \u0928\u093F\u0936\u094D\u091A\u0930\u0924\u093F \u092E\u0928\u0936\u094D\u091A\u091E\u094D\u091A\u0932\u092E\u0938\u094D\u0925\u093F\u0930\u092E\u094D \u0964
+\u0924\u0924\u0938\u094D\u0924\u0924\u094B \u0928\u093F\u092F\u092E\u094D\u092F\u0948\u0924\u0926\u093E\u0924\u094D\u092E\u0928\u094D\u092F\u0947\u0935 \u0935\u0936\u0902 \u0928\u092F\u0947\u0924\u094D \u0965
+
+Your mind is restless and it will wander into random thoughts, worries, and distractions instead of your work. Nobody expects your mind to never move. The real skill is noticing where it drifted, pulling it back right from there, and bringing it back to yourself and your task. Every time you bring it back, you get stronger. Train your mind to serve your work.
+
+# Bhagavad Gita 2.3
+
+\u0915\u094D\u0932\u0948\u092C\u094D\u092F\u0902 \u092E\u093E \u0938\u094D\u092E \u0917\u092E\u0903 \u092A\u093E\u0930\u094D\u0925 \u0928\u0948\u0924\u0924\u094D\u0924\u094D\u0935\u092F\u094D\u092F\u0941\u092A\u092A\u0926\u094D\u092F\u0924\u0947 \u0964
+\u0915\u094D\u0937\u0941\u0926\u094D\u0930\u0902 \u0939\u0943\u0926\u092F\u0926\u094C\u0930\u094D\u092C\u0932\u094D\u092F\u0902 \u0924\u094D\u092F\u0915\u094D\u0924\u094D\u0935\u094B\u0924\u094D\u0924\u093F\u0937\u094D\u0920 \u092A\u0930\u0928\u094D\u0924\u092A \u0965
+
+Krishna does not baby Arjuna when he is breaking down. He calls that weak feeling small and says it does not suit a fighter who defeats his enemies. Do not call quitting or feeling heavy "being deep"\u2014it is just giving up. Shake off that weakness, stand up, and act like who you are. Your day starts when you stand up and get to work.
+
+# Bhagavad Gita 2.50
+
+\u092C\u0941\u0926\u094D\u0927\u093F\u092F\u0941\u0915\u094D\u0924\u094B \u091C\u0939\u093E\u0924\u0940\u0939 \u0909\u092D\u0947 \u0938\u0941\u0915\u0943\u0924\u0926\u0941\u0937\u094D\u0915\u0943\u0924\u0947 \u0964
+\u0924\u0938\u094D\u092E\u093E\u0926\u094D\u092F\u094B\u0917\u093E\u092F \u092F\u0941\u091C\u094D\u092F\u0938\u094D\u0935 \u092F\u094B\u0917\u0903 \u0915\u0930\u094D\u092E\u0938\u0941 \u0915\u094C\u0936\u0932\u092E\u094D \u0965
+
+Put your full mind into the work without getting stuck on praise or guilt. Chasing compliments makes you weak, and holding onto regret slows you down. Real skill here is doing your work cleanly and steadily so neither praise nor blame throws you off. Bring that sharp focus to what you do today.
+
+# Bhagavad Gita 3.4
+
+\u0928 \u0915\u0930\u094D\u092E\u0923\u093E\u092E\u0928\u093E\u0930\u092E\u094D\u092D\u093E\u0928\u094D\u0928\u0948\u0937\u094D\u0915\u0930\u094D\u092E\u094D\u092F\u0902 \u092A\u0941\u0930\u0941\u0937\u094B\u093D\u0936\u094D\u0928\u0941\u0924\u0947 \u0964
+\u0928 \u091A \u0938\u0902\u0928\u094D\u092F\u0938\u0928\u093E\u0926\u0947\u0935 \u0938\u093F\u0926\u094D\u0927\u093F\u0902 \u0938\u092E\u0927\u093F\u0917\u091A\u094D\u091B\u0924\u093F \u0965
+
+You do not reach peace or mastery just by sitting idle or saying you have "given up" worldly things. Talking big about letting go while doing nothing is still just stalling. Nothing grows if you never start. Stop overthinking, take the first step, and begin.
+
+# Bhagavad Gita 3.8
+
+\u0928\u093F\u092F\u0924\u0902 \u0915\u0941\u0930\u0941 \u0915\u0930\u094D\u092E \u0924\u094D\u0935\u0902 \u0915\u0930\u094D\u092E \u091C\u094D\u092F\u093E\u092F\u094B \u0939\u094D\u092F\u0915\u0930\u094D\u092E\u0923\u0903 \u0964
+\u0936\u0930\u0940\u0930\u092F\u093E\u0924\u094D\u0930\u093E\u092A\u093F \u091A \u0924\u0947 \u0928 \u092A\u094D\u0930\u0938\u093F\u0926\u094D\u0927\u094D\u092F\u0947\u0926\u0915\u0930\u094D\u092E\u0923\u0903 \u0965
+
+Do the work that is actually yours to do, not just the easy or fun things you feel like doing. Taking action is always better than sitting around doing nothing. Even basic daily survival\u2014eating, staying put, getting through the day\u2014breaks down if you refuse to act. Stop making excuses, step up, and start moving.
+
+# Bhagavad Gita 3.7
+
+\u092F\u0938\u094D\u0924\u094D\u0935\u093F\u0928\u094D\u0926\u094D\u0930\u093F\u092F\u093E\u0923\u093F \u092E\u0928\u0938\u093E \u0928\u093F\u092F\u092E\u094D\u092F\u093E\u0930\u092D\u0924\u0947\u093D\u0930\u094D\u091C\u0941\u0928 \u0964
+\u0915\u0930\u094D\u092E\u0947\u0928\u094D\u0926\u094D\u0930\u093F\u092F\u0948\u0903 \u0915\u0930\u094D\u092E\u092F\u094B\u0917\u092E\u0938\u0915\u094D\u0924\u0903 \u0938 \u0935\u093F\u0936\u093F\u0937\u094D\u092F\u0924\u0947 \u0965
+
+Control your senses with your mind, and then start working. Put your hands, words, and energy into the job without getting addicted to the reward or losing control. Self-control and action work together. Do not let cravings run your life, and do not use self-control as an excuse to sit still. Work hard without clinging\u2014that is what makes someone stand out.
+
+# Bhagavad Gita 3.20
+
+\u0915\u0930\u094D\u092E\u0923\u0948\u0935 \u0939\u093F \u0938\u0902\u0938\u093F\u0926\u094D\u0927\u093F\u092E\u093E\u0938\u094D\u0925\u093F\u0924\u093E \u091C\u0928\u0915\u093E\u0926\u092F\u0903 \u0964
+\u0932\u094B\u0915\u0938\u0919\u094D\u0917\u094D\u0930\u0939\u092E\u0947\u0935\u093E\u092A\u093F \u0938\u092E\u094D\u092A\u0936\u094D\u092F\u0928\u094D\u0915\u0930\u094D\u0924\u0941\u092E\u0930\u094D\u0939\u0938\u093F \u0965
+
+King Janaka reached high spiritual growth not by leaving his kingdom, but by doing his duty as a king. You can reach your best right inside your everyday responsibilities. Also think about the bigger picture: people look at how capable people act. When capable people quit, others lose heart too. Do your work well for your own growth and to keep things steady around you.
+
+# Bhagavad Gita 3.35
+
+\u0936\u094D\u0930\u0947\u092F\u093E\u0928\u094D\u0938\u094D\u0935\u0927\u0930\u094D\u092E\u094B \u0935\u093F\u0917\u0941\u0923\u0903 \u092A\u0930\u0927\u0930\u094D\u092E\u093E\u0924\u094D\u0938\u094D\u0935\u0928\u0941\u0937\u094D\u0920\u093F\u0924\u093E\u0924\u094D \u0964
+\u0938\u094D\u0935\u0927\u0930\u094D\u092E\u0947 \u0928\u093F\u0927\u0928\u0902 \u0936\u094D\u0930\u0947\u092F\u0903 \u092A\u0930\u0927\u0930\u094D\u092E\u094B \u092D\u092F\u093E\u0935\u0939\u0903 \u0965
+
+Doing your own work, even imperfectly, is better than doing someone else's work well. Copycatting someone else's path pulls you away from your real strengths and puts you in trouble when things get tough. It is better to fail while doing what belongs to you than to succeed in a life meant for someone else. Stick to the work that is truly yours.
+
+# Bhagavad Gita 18.46
+
+\u092F\u0924\u0903 \u092A\u094D\u0930\u0935\u0943\u0924\u094D\u0924\u093F\u0930\u094D\u092D\u0942\u0924\u093E\u0928\u093E\u0902 \u092F\u0947\u0928 \u0938\u0930\u094D\u0935\u092E\u093F\u0926\u0902 \u0924\u0924\u092E\u094D \u0964
+\u0938\u094D\u0935\u0915\u0930\u094D\u092E\u0923\u093E \u0924\u092E\u092D\u094D\u092F\u0930\u094D\u091A\u094D\u092F \u0938\u093F\u0926\u094D\u0927\u093F\u0902 \u0935\u093F\u0928\u094D\u0926\u0924\u093F \u092E\u093E\u0928\u0935\u0903 \u0965
+
+On the battlefield of Kurukshetra, Krishna tells Arjuna that every living thing comes from one source, and that same life-force fills everything. You reach mastery by worshipping that source through your own work. Worship does not have to be a separate ritual\u2014your work itself can be your offering. When your mood drops or things get hard, anchor yourself in that source and do your honest work with devotion. That is how you grow and succeed.` : "";
   var SLOKAS = source ? parseSlokas(source) : [];
   function slokaFor(iso) {
     const [, month, date] = iso.split("-").map(Number);
@@ -12331,7 +12410,7 @@
         if (!response.ok) return;
         const remote = (await response.text()).trim();
         if (!/^[a-f0-9]{16}$/.test(remote)) return;
-        noteUpdate(remote !== "8e40177bba93150c");
+        noteUpdate(remote !== "51e7dd5d15aaeaf1");
       } catch {
       }
     })().finally(() => {
