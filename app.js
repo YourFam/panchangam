@@ -11024,101 +11024,31 @@
     }
     return out;
   }
+  function prose(text) {
+    return text.trim().split(/\n\s*\n/).map((paragraph) => paragraph.replace(/\s+/g, " ").trim()).filter(Boolean).join("\n\n");
+  }
   function parseSlokas(markdown) {
     const parts = String(markdown).replace(/^\uFEFF/, "").split(/^# /m).slice(1);
     return parts.map((part) => {
       const breakAt = part.indexOf("\n");
       const ref = (breakAt === -1 ? part : part.slice(0, breakAt)).trim();
       const body = (breakAt === -1 ? "" : part.slice(breakAt + 1)).trim();
-      const gap = body.search(/\n\s*\n/);
-      const verse = (gap === -1 ? "" : body.slice(0, gap)).trim();
-      const meaning = (gap === -1 ? "" : body.slice(gap)).trim().split(/\n\s*\n/).map((paragraph) => paragraph.replace(/\s+/g, " ").trim()).filter(Boolean).join("\n\n");
-      if (!ref || !verse || !meaning) {
-        throw new Error(`Each sloka needs a heading, the Sanskrit, a blank line, and the English. Failed at: ${ref || "the end of the file"}`);
+      const sections = body.split(/^## /m);
+      const verse = sections[0].trim();
+      const named = {};
+      for (const section of sections.slice(1)) {
+        const at = section.indexOf("\n");
+        const name = (at === -1 ? section : section.slice(0, at)).trim().toLowerCase();
+        named[name] = prose(at === -1 ? "" : section.slice(at + 1));
       }
-      return { ref, verse, meaning };
+      const source2 = named.source || "";
+      if (!ref || !verse || !source2) {
+        throw new Error(`Each sloka needs a heading, the Sanskrit, and ## Source. Failed at: ${ref || "the end of the file"}`);
+      }
+      return { ref, verse, source: source2 };
     });
   }
-  var source = true ? `The app reads this file. Each piece below is one morning, in this order. The day walks the list and then starts again.
-
-A heading is the citation. Under it, the Sanskrit. Then a blank line. Then the English.
-
-# Bhagavad Gita 6.5
-
-\u0909\u0926\u094D\u0927\u0930\u0947\u0926\u093E\u0924\u094D\u092E\u0928\u093E\u0924\u094D\u092E\u093E\u0928\u0902 \u0928\u093E\u0924\u094D\u092E\u093E\u0928\u092E\u0935\u0938\u093E\u0926\u092F\u0947\u0924\u094D \u0964
-\u0906\u0924\u094D\u092E\u0948\u0935 \u0939\u094D\u092F\u093E\u0924\u094D\u092E\u0928\u094B \u092C\u0928\u094D\u0927\u0941\u0930\u093E\u0924\u094D\u092E\u0948\u0935 \u0930\u093F\u092A\u0941\u0930\u093E\u0924\u094D\u092E\u0928\u0903 \u0965
-
-Nobody is coming to pull you up, and nobody is pushing you down. You are the one lifting yourself, and you are the one sinking yourself. Back yourself up and get moving, and you become your own best friend. Make excuses and feel sorry for yourself, and you become your own worst enemy. Your morning depends on which side of yourself you listen to.
-
-# Bhagavad Gita 6.6
-
-\u092C\u0928\u094D\u0927\u0941\u0930\u093E\u0924\u094D\u092E\u093E\u0924\u094D\u092E\u0928\u0938\u094D\u0924\u0938\u094D\u092F \u092F\u0947\u0928\u093E\u0924\u094D\u092E\u0948\u0935\u093E\u0924\u094D\u092E\u0928\u093E \u091C\u093F\u0924\u0903 \u0964
-\u0905\u0928\u093E\u0924\u094D\u092E\u0928\u0938\u094D\u0924\u0941 \u0936\u0924\u094D\u0930\u0941\u0924\u094D\u0935\u0947 \u0935\u0930\u094D\u0924\u0947\u0924\u093E\u0924\u094D\u092E\u0948\u0935 \u0936\u0924\u094D\u0930\u0941\u0935\u0924\u094D \u0965
-
-Get control over yourself and you have a loyal helper inside you\u2014a mind that stays focused and does what you decide. Lose control over yourself and an enemy lives in your own head, delaying you, arguing with you, and ruining what you just planned. There is no outside villain to blame. Take charge of your own mind.
-
-# Bhagavad Gita 6.26
-
-\u092F\u0924\u094B \u092F\u0924\u094B \u0928\u093F\u0936\u094D\u091A\u0930\u0924\u093F \u092E\u0928\u0936\u094D\u091A\u091E\u094D\u091A\u0932\u092E\u0938\u094D\u0925\u093F\u0930\u092E\u094D \u0964
-\u0924\u0924\u0938\u094D\u0924\u0924\u094B \u0928\u093F\u092F\u092E\u094D\u092F\u0948\u0924\u0926\u093E\u0924\u094D\u092E\u0928\u094D\u092F\u0947\u0935 \u0935\u0936\u0902 \u0928\u092F\u0947\u0924\u094D \u0965
-
-Your mind is restless and it will wander into random thoughts, worries, and distractions instead of your work. Nobody expects your mind to never move. The real skill is noticing where it drifted, pulling it back right from there, and bringing it back to yourself and your task. Every time you bring it back, you get stronger. Train your mind to serve your work.
-
-# Bhagavad Gita 2.3
-
-\u0915\u094D\u0932\u0948\u092C\u094D\u092F\u0902 \u092E\u093E \u0938\u094D\u092E \u0917\u092E\u0903 \u092A\u093E\u0930\u094D\u0925 \u0928\u0948\u0924\u0924\u094D\u0924\u094D\u0935\u092F\u094D\u092F\u0941\u092A\u092A\u0926\u094D\u092F\u0924\u0947 \u0964
-\u0915\u094D\u0937\u0941\u0926\u094D\u0930\u0902 \u0939\u0943\u0926\u092F\u0926\u094C\u0930\u094D\u092C\u0932\u094D\u092F\u0902 \u0924\u094D\u092F\u0915\u094D\u0924\u094D\u0935\u094B\u0924\u094D\u0924\u093F\u0937\u094D\u0920 \u092A\u0930\u0928\u094D\u0924\u092A \u0965
-
-Krishna does not baby Arjuna when he is breaking down. He calls that weak feeling small and says it does not suit a fighter who defeats his enemies. Do not call quitting or feeling heavy "being deep"\u2014it is just giving up. Shake off that weakness, stand up, and act like who you are. Your day starts when you stand up and get to work.
-
-# Bhagavad Gita 2.50
-
-\u092C\u0941\u0926\u094D\u0927\u093F\u092F\u0941\u0915\u094D\u0924\u094B \u091C\u0939\u093E\u0924\u0940\u0939 \u0909\u092D\u0947 \u0938\u0941\u0915\u0943\u0924\u0926\u0941\u0937\u094D\u0915\u0943\u0924\u0947 \u0964
-\u0924\u0938\u094D\u092E\u093E\u0926\u094D\u092F\u094B\u0917\u093E\u092F \u092F\u0941\u091C\u094D\u092F\u0938\u094D\u0935 \u092F\u094B\u0917\u0903 \u0915\u0930\u094D\u092E\u0938\u0941 \u0915\u094C\u0936\u0932\u092E\u094D \u0965
-
-Put your full mind into the work without getting stuck on praise or guilt. Chasing compliments makes you weak, and holding onto regret slows you down. Real skill here is doing your work cleanly and steadily so neither praise nor blame throws you off. Bring that sharp focus to what you do today.
-
-# Bhagavad Gita 3.4
-
-\u0928 \u0915\u0930\u094D\u092E\u0923\u093E\u092E\u0928\u093E\u0930\u092E\u094D\u092D\u093E\u0928\u094D\u0928\u0948\u0937\u094D\u0915\u0930\u094D\u092E\u094D\u092F\u0902 \u092A\u0941\u0930\u0941\u0937\u094B\u093D\u0936\u094D\u0928\u0941\u0924\u0947 \u0964
-\u0928 \u091A \u0938\u0902\u0928\u094D\u092F\u0938\u0928\u093E\u0926\u0947\u0935 \u0938\u093F\u0926\u094D\u0927\u093F\u0902 \u0938\u092E\u0927\u093F\u0917\u091A\u094D\u091B\u0924\u093F \u0965
-
-You do not reach peace or mastery just by sitting idle or saying you have "given up" worldly things. Talking big about letting go while doing nothing is still just stalling. Nothing grows if you never start. Stop overthinking, take the first step, and begin.
-
-# Bhagavad Gita 3.8
-
-\u0928\u093F\u092F\u0924\u0902 \u0915\u0941\u0930\u0941 \u0915\u0930\u094D\u092E \u0924\u094D\u0935\u0902 \u0915\u0930\u094D\u092E \u091C\u094D\u092F\u093E\u092F\u094B \u0939\u094D\u092F\u0915\u0930\u094D\u092E\u0923\u0903 \u0964
-\u0936\u0930\u0940\u0930\u092F\u093E\u0924\u094D\u0930\u093E\u092A\u093F \u091A \u0924\u0947 \u0928 \u092A\u094D\u0930\u0938\u093F\u0926\u094D\u0927\u094D\u092F\u0947\u0926\u0915\u0930\u094D\u092E\u0923\u0903 \u0965
-
-Do the work that is actually yours to do, not just the easy or fun things you feel like doing. Taking action is always better than sitting around doing nothing. Even basic daily survival\u2014eating, staying put, getting through the day\u2014breaks down if you refuse to act. Stop making excuses, step up, and start moving.
-
-# Bhagavad Gita 3.7
-
-\u092F\u0938\u094D\u0924\u094D\u0935\u093F\u0928\u094D\u0926\u094D\u0930\u093F\u092F\u093E\u0923\u093F \u092E\u0928\u0938\u093E \u0928\u093F\u092F\u092E\u094D\u092F\u093E\u0930\u092D\u0924\u0947\u093D\u0930\u094D\u091C\u0941\u0928 \u0964
-\u0915\u0930\u094D\u092E\u0947\u0928\u094D\u0926\u094D\u0930\u093F\u092F\u0948\u0903 \u0915\u0930\u094D\u092E\u092F\u094B\u0917\u092E\u0938\u0915\u094D\u0924\u0903 \u0938 \u0935\u093F\u0936\u093F\u0937\u094D\u092F\u0924\u0947 \u0965
-
-Control your senses with your mind, and then start working. Put your hands, words, and energy into the job without getting addicted to the reward or losing control. Self-control and action work together. Do not let cravings run your life, and do not use self-control as an excuse to sit still. Work hard without clinging\u2014that is what makes someone stand out.
-
-# Bhagavad Gita 3.20
-
-\u0915\u0930\u094D\u092E\u0923\u0948\u0935 \u0939\u093F \u0938\u0902\u0938\u093F\u0926\u094D\u0927\u093F\u092E\u093E\u0938\u094D\u0925\u093F\u0924\u093E \u091C\u0928\u0915\u093E\u0926\u092F\u0903 \u0964
-\u0932\u094B\u0915\u0938\u0919\u094D\u0917\u094D\u0930\u0939\u092E\u0947\u0935\u093E\u092A\u093F \u0938\u092E\u094D\u092A\u0936\u094D\u092F\u0928\u094D\u0915\u0930\u094D\u0924\u0941\u092E\u0930\u094D\u0939\u0938\u093F \u0965
-
-King Janaka reached high spiritual growth not by leaving his kingdom, but by doing his duty as a king. You can reach your best right inside your everyday responsibilities. Also think about the bigger picture: people look at how capable people act. When capable people quit, others lose heart too. Do your work well for your own growth and to keep things steady around you.
-
-# Bhagavad Gita 3.35
-
-\u0936\u094D\u0930\u0947\u092F\u093E\u0928\u094D\u0938\u094D\u0935\u0927\u0930\u094D\u092E\u094B \u0935\u093F\u0917\u0941\u0923\u0903 \u092A\u0930\u0927\u0930\u094D\u092E\u093E\u0924\u094D\u0938\u094D\u0935\u0928\u0941\u0937\u094D\u0920\u093F\u0924\u093E\u0924\u094D \u0964
-\u0938\u094D\u0935\u0927\u0930\u094D\u092E\u0947 \u0928\u093F\u0927\u0928\u0902 \u0936\u094D\u0930\u0947\u092F\u0903 \u092A\u0930\u0927\u0930\u094D\u092E\u094B \u092D\u092F\u093E\u0935\u0939\u0903 \u0965
-
-Doing your own work, even imperfectly, is better than doing someone else's work well. Copycatting someone else's path pulls you away from your real strengths and puts you in trouble when things get tough. It is better to fail while doing what belongs to you than to succeed in a life meant for someone else. Stick to the work that is truly yours.
-
-# Bhagavad Gita 18.46
-
-\u092F\u0924\u0903 \u092A\u094D\u0930\u0935\u0943\u0924\u094D\u0924\u093F\u0930\u094D\u092D\u0942\u0924\u093E\u0928\u093E\u0902 \u092F\u0947\u0928 \u0938\u0930\u094D\u0935\u092E\u093F\u0926\u0902 \u0924\u0924\u092E\u094D \u0964
-\u0938\u094D\u0935\u0915\u0930\u094D\u092E\u0923\u093E \u0924\u092E\u092D\u094D\u092F\u0930\u094D\u091A\u094D\u092F \u0938\u093F\u0926\u094D\u0927\u093F\u0902 \u0935\u093F\u0928\u094D\u0926\u0924\u093F \u092E\u093E\u0928\u0935\u0903 \u0965
-
-On the battlefield of Kurukshetra, Krishna tells Arjuna that every living thing comes from one source, and that same life-force fills everything. You reach mastery by worshipping that source through your own work. Worship does not have to be a separate ritual\u2014your work itself can be your offering. When your mood drops or things get hard, anchor yourself in that source and do your honest work with devotion. That is how you grow and succeed.` : "";
+  var source = true ? "The app reads this file. Each piece below is one morning, in this order. The day walks the list and then starts again.\n\nA heading is the citation. Under it, the Sanskrit. Then `## Source`: Alladi Mahadeva Sastry\u2019s English of that verse and of \u015Ar\u012B \u015Aa\u1E45kar\u0101ch\u0101rya\u2019s comment, from *The Bhagavad-Gita with the Commentary of Sri Sankaracharya* (first published 1897; public domain, Archive.org). A few scan errors in the 1977 reprint are repaired. The wording under Source is Sastry\u2019s.\n\n# Bhagavad Gita 6.5\n\n\u0909\u0926\u094D\u0927\u0930\u0947\u0926\u093E\u0924\u094D\u092E\u0928\u093E\u0924\u094D\u092E\u093E\u0928\u0902 \u0928\u093E\u0924\u094D\u092E\u093E\u0928\u092E\u0935\u0938\u093E\u0926\u092F\u0947\u0924\u094D \u0964\n\u0906\u0924\u094D\u092E\u0948\u0935 \u0939\u094D\u092F\u093E\u0924\u094D\u092E\u0928\u094B \u092C\u0928\u094D\u0927\u0941\u0930\u093E\u0924\u094D\u092E\u0948\u0935 \u0930\u093F\u092A\u0941\u0930\u093E\u0924\u094D\u092E\u0928\u0903 \u0965\n\n## Source\n\nLet a man raise himself by himself, let him not lower himself; for, he alone is the friend of himself, he alone is the enemy of himself.\n\nWhen a man has attained to Yoga, then the self is raised by the self from out of the numerous evils of samsara. Let a man lift up himself who is drowned in the ocean of samsara, that is, let him so train himself as to become a Yogarudha, let him practise and attain to Yoga. Let him not lower himself; for, he alone is the friend of himself. There is indeed no other friend that can lead to liberation from samsara; nay, the so-called friend is only inimical to him who seeks liberation, as the former forms an object of affection, which is the cause of bondage. Hence the emphasis, \u201Che alone is the friend of himself.\u201D And he alone is the enemy of himself. The other enemy who is outside is made an enemy only by himself. Hence the emphasis, \u201Che alone is the enemy of himself.\u201D\n\n# Bhagavad Gita 6.6\n\n\u092C\u0928\u094D\u0927\u0941\u0930\u093E\u0924\u094D\u092E\u093E\u0924\u094D\u092E\u0928\u0938\u094D\u0924\u0938\u094D\u092F \u092F\u0947\u0928\u093E\u0924\u094D\u092E\u0948\u0935\u093E\u0924\u094D\u092E\u0928\u093E \u091C\u093F\u0924\u0903 \u0964\n\u0905\u0928\u093E\u0924\u094D\u092E\u0928\u0938\u094D\u0924\u0941 \u0936\u0924\u094D\u0930\u0941\u0924\u094D\u0935\u0947 \u0935\u0930\u094D\u0924\u0947\u0924\u093E\u0924\u094D\u092E\u0948\u0935 \u0936\u0924\u094D\u0930\u0941\u0935\u0924\u094D \u0965\n\n## Source\n\nTo him who has conquered himself by himself, his own self is the friend of himself, but to him who has not conquered himself, his own self stands in the place of an enemy like the external foe.\n\nHis self is the friend of himself who is self-controlled, who has brought under control the aggregate of the body and the senses. But in the case of a man who is not self-controlled, his own self does injury to himself, just as any external foe may do injury to him.\n\n# Bhagavad Gita 6.26\n\n\u092F\u0924\u094B \u092F\u0924\u094B \u0928\u093F\u0936\u094D\u091A\u0930\u0924\u093F \u092E\u0928\u0936\u094D\u091A\u091E\u094D\u091A\u0932\u092E\u0938\u094D\u0925\u093F\u0930\u092E\u094D \u0964\n\u0924\u0924\u0938\u094D\u0924\u0924\u094B \u0928\u093F\u092F\u092E\u094D\u092F\u0948\u0924\u0926\u093E\u0924\u094D\u092E\u0928\u094D\u092F\u0947\u0935 \u0935\u0936\u0902 \u0928\u092F\u0947\u0924\u094D \u0965\n\n## Source\n\nBy whatever cause the wavering and unsteady mind wanders away, from that let him restrain it and bring it back direct under the control of the Self.\n\nSound and other objects are the causes which make the mind wander away. It is a natural weakness of the mind to be thus led away by sense-objects. By convincing oneself of the illusoriness of sense-objects through an investigation into their real nature, and by cultivating indifference to worldly objects, the mind can be restrained from sense-objects and brought back to the Self wherein to abide firmly. In virtue of this practice of Yoga, the Yogin\u2019s mind attains peace in the Self.\n\n# Bhagavad Gita 2.3\n\n\u0915\u094D\u0932\u0948\u092C\u094D\u092F\u0902 \u092E\u093E \u0938\u094D\u092E \u0917\u092E\u0903 \u092A\u093E\u0930\u094D\u0925 \u0928\u0948\u0924\u0924\u094D\u0924\u094D\u0935\u092F\u094D\u092F\u0941\u092A\u092A\u0926\u094D\u092F\u0924\u0947 \u0964\n\u0915\u094D\u0937\u0941\u0926\u094D\u0930\u0902 \u0939\u0943\u0926\u092F\u0926\u094C\u0930\u094D\u092C\u0932\u094D\u092F\u0902 \u0924\u094D\u092F\u0915\u094D\u0924\u094D\u0935\u094B\u0924\u094D\u0924\u093F\u0937\u094D\u0920 \u092A\u0930\u0928\u094D\u0924\u092A \u0965\n\n## Source\n\nYield not to unmanliness, O son of Pritha. It does not become thee. Cast off this base weakness of heart and arise, O tormentor of foes.\n\nIn ii. 4 et seq. Arjuna displayed grief and delusion caused by his attachment for, and the sense of separation from, dominion, the elders, sons, friends, well-wishers, kinsmen, near and remote relations,\u2014all this arising from his notion that \u201CI am theirs and they are mine.\u201D It was when discrimination was overpowered by grief and delusion that Arjuna, who had of himself been engaged in battle as the duty of the warrior caste, abstained from fighting and proposed to lead a mendicant\u2019s life, which was the duty of a different caste. Accordingly, all creatures whose intelligence is swayed by grief and delusion and other evil influences naturally abandon their proper duties and resort to those which are prohibited.\n\n# Bhagavad Gita 2.50\n\n\u092C\u0941\u0926\u094D\u0927\u093F\u092F\u0941\u0915\u094D\u0924\u094B \u091C\u0939\u093E\u0924\u0940\u0939 \u0909\u092D\u0947 \u0938\u0941\u0915\u0943\u0924\u0926\u0941\u0937\u094D\u0915\u0943\u0924\u0947 \u0964\n\u0924\u0938\u094D\u092E\u093E\u0926\u094D\u092F\u094B\u0917\u093E\u092F \u092F\u0941\u091C\u094D\u092F\u0938\u094D\u0935 \u092F\u094B\u0917\u0903 \u0915\u0930\u094D\u092E\u0938\u0941 \u0915\u094C\u0936\u0932\u092E\u094D \u0965\n\n## Source\n\nHe who is endued with wisdom casts off here both good deeds and bad deeds. Wherefore apply thyself to devotion. In regard to actions devotion is a power.\n\nThe man that has evenness of mind casts off in this world both merit and sin, through attaining mental purity and knowledge. Wherefore apply thyself to devotion with equanimity. For devotion is a power, devotion being the equanimity of mind in success and failure on the part of him who is engaged in the performance of his own duties, his mind resting on the Isvara all the while. It is indeed a power, because works which are of a binding nature lose that nature when done with evenness of mind. Wherefore be equanimous.\n\n# Bhagavad Gita 3.4\n\n\u0928 \u0915\u0930\u094D\u092E\u0923\u093E\u092E\u0928\u093E\u0930\u092E\u094D\u092D\u093E\u0928\u094D\u0928\u0948\u0937\u094D\u0915\u0930\u094D\u092E\u094D\u092F\u0902 \u092A\u0941\u0930\u0941\u0937\u094B\u093D\u0936\u094D\u0928\u0941\u0924\u0947 \u0964\n\u0928 \u091A \u0938\u0902\u0928\u094D\u092F\u0938\u0928\u093E\u0926\u0947\u0935 \u0938\u093F\u0926\u094D\u0927\u093F\u0902 \u0938\u092E\u0927\u093F\u0917\u091A\u094D\u091B\u0924\u093F \u0965\n\n## Source\n\nNot by abstaining from action does man win actionlessness, nor by mere renunciation does he attain perfection.\n\n\u201CAction\u201D refers to the acts of worship (Yajna) which, performed in this or a previous birth, conduce to the destruction of sins committed in the past and cause purity of mind (sattva, antahkarana); and by thus purifying mind, they cause knowledge to spring up and lead to the path of devotion to knowledge. By abstaining from action man cannot attain to actionlessness (naishkarmya), freedom from activity, that is, devotion in the path of knowledge, the condition of the actionless Self. From the statement that man wins not freedom from activity by abstaining from action, it is understood that by the opposite course, that is, by performing action, man attains freedom from activity. For what reason, then, does he not attain freedom from activity by abstaining from action? For, performance of action is a means of attaining freedom from activity. Certainly there is no attaining of an end except by proper means. Devotion to action is the means of attaining freedom from activity, that is, devotion to knowledge. Nobody can attain perfection, that is, freedom from activity, or devotion in the path of knowledge, by mere renunciation, by merely abandoning action, without possessing knowledge.\n\n# Bhagavad Gita 3.8\n\n\u0928\u093F\u092F\u0924\u0902 \u0915\u0941\u0930\u0941 \u0915\u0930\u094D\u092E \u0924\u094D\u0935\u0902 \u0915\u0930\u094D\u092E \u091C\u094D\u092F\u093E\u092F\u094B \u0939\u094D\u092F\u0915\u0930\u094D\u092E\u0923\u0903 \u0964\n\u0936\u0930\u0940\u0930\u092F\u093E\u0924\u094D\u0930\u093E\u092A\u093F \u091A \u0924\u0947 \u0928 \u092A\u094D\u0930\u0938\u093F\u0926\u094D\u0927\u094D\u092F\u0947\u0926\u0915\u0930\u094D\u092E\u0923\u0903 \u0965\n\n## Source\n\nDo thou perform thy bounden duty; for action is superior to inaction. And even the maintenance of the body would not be possible for thee by inaction.\n\nThy bounden duty is the obligatory (nitya) act, that which one is bound to perform, and which is not prescribed in the scriptures as a means to a specific end. Action is superior to inaction in point of result. By inaction you cannot attain success in the life\u2019s journey. The distinction between action and inaction is thus seen in our own experience.\n\n# Bhagavad Gita 3.7\n\n\u092F\u0938\u094D\u0924\u094D\u0935\u093F\u0928\u094D\u0926\u094D\u0930\u093F\u092F\u093E\u0923\u093F \u092E\u0928\u0938\u093E \u0928\u093F\u092F\u092E\u094D\u092F\u093E\u0930\u092D\u0924\u0947\u093D\u0930\u094D\u091C\u0941\u0928 \u0964\n\u0915\u0930\u094D\u092E\u0947\u0928\u094D\u0926\u094D\u0930\u093F\u092F\u0948\u0903 \u0915\u0930\u094D\u092E\u092F\u094B\u0917\u092E\u0938\u0915\u094D\u0924\u0903 \u0938 \u0935\u093F\u0936\u093F\u0937\u094D\u092F\u0924\u0947 \u0965\n\n## Source\n\nBut whoso, restraining the senses by mind, O Arjuna, engages in Karma-Yoga, unattached, with organs of action, he is esteemed.\n\nIf the ignorant man, who is only qualified for action, performs action with the hand, with the organ of speech, and so on, restraining the organs of knowledge by mind and unmindful of the result, he is more worthy than the other, who is a hypocrite.\n\n# Bhagavad Gita 3.20\n\n\u0915\u0930\u094D\u092E\u0923\u0948\u0935 \u0939\u093F \u0938\u0902\u0938\u093F\u0926\u094D\u0927\u093F\u092E\u093E\u0938\u094D\u0925\u093F\u0924\u093E \u091C\u0928\u0915\u093E\u0926\u092F\u0903 \u0964\n\u0932\u094B\u0915\u0938\u0919\u094D\u0917\u094D\u0930\u0939\u092E\u0947\u0935\u093E\u092A\u093F \u0938\u092E\u094D\u092A\u0936\u094D\u092F\u0928\u094D\u0915\u0930\u094D\u0924\u0941\u092E\u0930\u094D\u0939\u0938\u093F \u0965\n\n## Source\n\nBy action only, indeed, did Janaka and others try to attain perfection. Even with a view to the protection of the masses thou shouldst perform action.\n\nThe wise kshatriyas of old, such as Janaka and Asvapati, tried by action alone to attain moksha. If they were persons possessed of right knowledge, then we should understand that, since they had been engaged in works, they tried to reach moksha with action, that is, without abandoning action, with a view to set an example to the world. If, on the other hand, such men as Janaka were persons who had not attained right knowledge, then they tried to attain moksha through action which is the means of attaining purity of mind. If you think that obligatory works were performed by the ancients such as Janaka because they were ignorant, and that it does not follow that action should be performed by another who possesses right knowledge and has done all his duties, even then, as subject to the karma which has led you to this birth, and having regard also to the purpose of preventing the masses from resorting to a wrong path, you ought to perform action.\n\n# Bhagavad Gita 3.35\n\n\u0936\u094D\u0930\u0947\u092F\u093E\u0928\u094D\u0938\u094D\u0935\u0927\u0930\u094D\u092E\u094B \u0935\u093F\u0917\u0941\u0923\u0903 \u092A\u0930\u0927\u0930\u094D\u092E\u093E\u0924\u094D\u0938\u094D\u0935\u0928\u0941\u0937\u094D\u0920\u093F\u0924\u093E\u0924\u094D \u0964\n\u0938\u094D\u0935\u0927\u0930\u094D\u092E\u0947 \u0928\u093F\u0927\u0928\u0902 \u0936\u094D\u0930\u0947\u092F\u0903 \u092A\u0930\u0927\u0930\u094D\u092E\u094B \u092D\u092F\u093E\u0935\u0939\u0903 \u0965\n\n## Source\n\nThe man who is led by love and aversion may misunderstand the teaching. He may think that one man may follow the duty of another because the latter is also a duty. But it is not right to think so.\n\nBetter one\u2019s own duty, though devoid of merit, than the duty of another well discharged. Better is death in one\u2019s own duty; the duty of another is productive of danger.\n\nFor a man to die doing his own duty though devoid of merit is better than for him to live doing the duty of another though perfectly performed. For, the duty of another leads to danger, such as hell.\n\n# Bhagavad Gita 18.46\n\n\u092F\u0924\u0903 \u092A\u094D\u0930\u0935\u0943\u0924\u094D\u0924\u093F\u0930\u094D\u092D\u0942\u0924\u093E\u0928\u093E\u0902 \u092F\u0947\u0928 \u0938\u0930\u094D\u0935\u092E\u093F\u0926\u0902 \u0924\u0924\u092E\u094D \u0964\n\u0938\u094D\u0935\u0915\u0930\u094D\u092E\u0923\u093E \u0924\u092E\u092D\u094D\u092F\u0930\u094D\u091A\u094D\u092F \u0938\u093F\u0926\u094D\u0927\u093F\u0902 \u0935\u093F\u0928\u094D\u0926\u0924\u093F \u092E\u093E\u0928\u0935\u0903 \u0965\n\n## Source\n\nHim from whom is the evolution of all beings, by whom all this is pervaded, by worshipping Him with his proper duty, man attains perfection.\n\n\u201CPravritti\u201D may mean either evolution or activity, and it proceeds from the Isvara, the Antaryamin, the Ruler within. Beings: living creatures. His proper duty: each according to his own nature. Worshipping the Lord by performing his duty, man attains perfection, in so far only as he becomes qualified for the devotion of knowledge.\n" : "";
   var SLOKAS = source ? parseSlokas(source) : [];
   function slokaFor(iso) {
     const [, month, date] = iso.split("-").map(Number);
@@ -12254,7 +12184,7 @@ On the battlefield of Kurukshetra, Krishna tells Arjuna that every living thing 
   function paintSloka() {
     const sloka = slokaFor(state.iso);
     $("sloka-line").textContent = state.lipi === "te" ? toTelugu(sloka.verse) : sloka.verse;
-    $("sloka-meaning").textContent = sloka.meaning;
+    $("sloka-gloss").textContent = sloka.source;
     $("sloka-source").textContent = sloka.ref;
   }
   function paintRows(target, rows, withWhen) {
@@ -12411,7 +12341,7 @@ On the battlefield of Kurukshetra, Krishna tells Arjuna that every living thing 
         if (!response.ok) return;
         const remote = (await response.text()).trim();
         if (!/^[a-f0-9]{16}$/.test(remote)) return;
-        noteUpdate(remote !== "f5b568a10de33263");
+        noteUpdate(remote !== "ec31459519cefa22");
       } catch {
       }
     })().finally(() => {

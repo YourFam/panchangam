@@ -43,24 +43,34 @@ export function toTelugu(text) {
   return out;
 }
 
+function prose(text) {
+  return text
+    .trim()
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.replace(/\s+/g, " ").trim())
+    .filter(Boolean)
+    .join("\n\n");
+}
+
 export function parseSlokas(markdown) {
   const parts = String(markdown).replace(/^\uFEFF/, "").split(/^# /m).slice(1);
   return parts.map((part) => {
     const breakAt = part.indexOf("\n");
     const ref = (breakAt === -1 ? part : part.slice(0, breakAt)).trim();
     const body = (breakAt === -1 ? "" : part.slice(breakAt + 1)).trim();
-    const gap = body.search(/\n\s*\n/);
-    const verse = (gap === -1 ? "" : body.slice(0, gap)).trim();
-    const meaning = (gap === -1 ? "" : body.slice(gap))
-      .trim()
-      .split(/\n\s*\n/)
-      .map((paragraph) => paragraph.replace(/\s+/g, " ").trim())
-      .filter(Boolean)
-      .join("\n\n");
-    if (!ref || !verse || !meaning) {
-      throw new Error(`Each sloka needs a heading, the Sanskrit, a blank line, and the English. Failed at: ${ref || "the end of the file"}`);
+    const sections = body.split(/^## /m);
+    const verse = sections[0].trim();
+    const named = {};
+    for (const section of sections.slice(1)) {
+      const at = section.indexOf("\n");
+      const name = (at === -1 ? section : section.slice(0, at)).trim().toLowerCase();
+      named[name] = prose(at === -1 ? "" : section.slice(at + 1));
     }
-    return { ref, verse, meaning };
+    const source = named.source || "";
+    if (!ref || !verse || !source) {
+      throw new Error(`Each sloka needs a heading, the Sanskrit, and ## Source. Failed at: ${ref || "the end of the file"}`);
+    }
+    return { ref, verse, source };
   });
 }
 

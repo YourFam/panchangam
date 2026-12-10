@@ -234,7 +234,7 @@ function paintDay() {
 function paintSloka() {
   const sloka = slokaFor(state.iso);
   $("sloka-line").textContent = state.lipi === "te" ? toTelugu(sloka.verse) : sloka.verse;
-  $("sloka-meaning").textContent = sloka.meaning;
+  $("sloka-gloss").textContent = sloka.source;
   $("sloka-source").textContent = sloka.ref;
 }
 
