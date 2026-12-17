@@ -1,3 +1,4 @@
+import { MEANINGS } from "./meanings.js";
 import { STOTRAS } from "./stotras.js";
 import { slokaCite, slokaFor, toTelugu } from "./slokas.js";
 import { PLACES, TYPES, WEEKDAYS } from "./words.js";
@@ -37,6 +38,8 @@ const UPDATE_FAIL = "Could not load the latest copy.";
 let dayToken = 0;
 let yearToken = 0;
 let shown = null;
+let meaningOpen = false;
+let meaningIndex = -1;
 
 const $ = (id) => document.getElementById(id);
 
@@ -116,6 +119,7 @@ function show(view) {
     setMenu(false);
     return;
   }
+  closeMeaning();
   state.view = view;
   history.pushState({ view, stotra: state.stotra }, "");
   setMenu(false);
@@ -123,6 +127,7 @@ function show(view) {
 }
 
 function showStotra(id) {
+  closeMeaning();
   state.stotra = id;
   state.view = "stotra";
   history.pushState({ view: "stotra", stotra: id }, "");
@@ -173,13 +178,82 @@ function paintStotra() {
   author.hidden = !line;
   const body = $("stotra-body");
   body.replaceChildren();
-  for (const verse of stotra.verses[i]) {
+  stotra.verses[i].forEach((verse, index) => {
     const para = document.createElement("p");
     para.className = "stotra-verse";
-    para.textContent = verse;
+    para.append(verse);
+    if (MEANINGS[stotra.id]?.[index]) para.append(meaningMark(index));
     body.append(para);
-  }
+  });
+  if (meaningOpen && MEANINGS[stotra.id]?.[meaningIndex]) fillMeaning(meaningIndex);
+  else closeMeaning();
   body.scrollTop = 0;
+}
+
+function meaningMark(index) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "meaning-mark";
+  button.setAttribute("aria-label", "Meaning");
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  for (const d of [
+    "M4 5.5h6.2A2.3 2.3 0 0 1 12.5 7.8V19H6.3A2.3 2.3 0 0 0 4 21.3z",
+    "M20 5.5h-6.2A2.3 2.3 0 0 0 11.5 7.8V19h6.2A2.3 2.3 0 0 1 20 21.3z"
+  ]) {
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", d);
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "currentColor");
+    path.setAttribute("stroke-width", "1.7");
+    path.setAttribute("stroke-linejoin", "round");
+    svg.append(path);
+  }
+  button.append(svg);
+  button.addEventListener("click", () => openMeaning(index));
+  return button;
+}
+
+function fillMeaning(index) {
+  const stotra = STOTRAS.find((item) => item.id === state.stotra);
+  const entry = MEANINGS[stotra?.id]?.[index];
+  if (!stotra || !entry) {
+    closeMeaning();
+    return;
+  }
+  meaningIndex = index;
+  meaningOpen = true;
+  $("meaning").hidden = false;
+  $("meaning-verse").textContent = stotra.verses[lipiIndex()][index];
+  const rows = $("meaning-words");
+  rows.replaceChildren();
+  for (const [word, sense] of entry.words) {
+    const row = document.createElement("tr");
+    const wordCell = document.createElement("td");
+    const senseCell = document.createElement("td");
+    wordCell.lang = "te";
+    senseCell.lang = "te";
+    wordCell.textContent = word;
+    senseCell.textContent = sense;
+    row.append(wordCell, senseCell);
+    rows.append(row);
+  }
+  $("meaning-bhavam").textContent = entry.bhavam;
+  const note = $("meaning-note");
+  note.textContent = entry.note || "";
+  note.hidden = !entry.note;
+}
+
+function openMeaning(index) {
+  fillMeaning(index);
+  $("meaning-body").scrollTop = 0;
+}
+
+function closeMeaning() {
+  meaningOpen = false;
+  meaningIndex = -1;
+  $("meaning").hidden = true;
 }
 
 const TILL_MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -494,8 +568,14 @@ function bind() {
     applyChrome();
   });
   $("reload-latest").addEventListener("click", () => { reloadLatest(); });
+  $("meaning-close").addEventListener("click", closeMeaning);
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setMenu(false);
+    if (event.key !== "Escape") return;
+    if (meaningOpen) {
+      closeMeaning();
+      return;
+    }
+    setMenu(false);
   });
   $("prev").addEventListener("click", () => {
     if (state.iso <= WINDOW.min) return;
@@ -542,6 +622,7 @@ updateWaiting = bannerDue;
 dropFreshQuery();
 history.replaceState({ view: "day", stotra: state.stotra }, "");
 window.addEventListener("popstate", (event) => {
+  closeMeaning();
   state.view = event.state?.view || "day";
   if (event.state?.stotra) state.stotra = event.state.stotra;
   setMenu(false);
