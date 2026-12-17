@@ -94,13 +94,14 @@ function applyPanes() {
   $("menu").setAttribute("aria-expanded", menuOpen ? "true" : "false");
   const reading = state.view === "stotras" || state.view === "stotra";
   $("back").hidden = menuOpen || state.view === "day";
-  $("date-nav").hidden = menuOpen || state.view === "year" || state.view === "developer" || reading;
+  $("date-nav").hidden = menuOpen || state.view === "year" || state.view === "developer" || state.view === "numbers" || reading;
   $("day").hidden = menuOpen || state.view !== "day";
   $("sankalp").hidden = menuOpen || state.view !== "sankalp";
   $("year").hidden = menuOpen || state.view !== "year";
   $("stotras").hidden = menuOpen || state.view !== "stotras";
   $("stotra").hidden = menuOpen || state.view !== "stotra";
   $("developer").hidden = menuOpen || state.view !== "developer";
+  $("numbers").hidden = menuOpen || state.view !== "numbers";
   document.body.classList.toggle("stotra-open", !menuOpen && state.view === "stotra");
   paintUpdate();
 }
@@ -137,8 +138,10 @@ function applyStotraSize() {
 
 function authorLine(stotra) {
   const i = lipiIndex();
-  const note = stotra.note ? ` ${stotra.note[i]}` : "";
-  return `${stotra.author} — ${stotra.authorScript[i]}${note}`;
+  const note = stotra.note?.[i] || "";
+  const script = stotra.authorScript?.[i] || "";
+  const main = [stotra.author, script].filter(Boolean).join(" — ");
+  return [main, note].filter(Boolean).join(" ");
 }
 
 function paintStotraList() {
@@ -164,7 +167,10 @@ function paintStotra() {
   }
   const i = lipiIndex();
   $("stotra-name").textContent = stotra.name[i];
-  $("stotra-author").textContent = authorLine(stotra);
+  const author = $("stotra-author");
+  const line = authorLine(stotra);
+  author.textContent = line;
+  author.hidden = !line;
   const body = $("stotra-body");
   body.replaceChildren();
   for (const verse of stotra.verses[i]) {
@@ -472,6 +478,7 @@ function bind() {
   $("back").addEventListener("click", () => history.back());
   $("go-sankalp").addEventListener("click", () => show("sankalp"));
   $("go-stotras").addEventListener("click", () => show("stotras"));
+  $("go-numbers").addEventListener("click", () => show("numbers"));
   $("go-year").addEventListener("click", () => show("year"));
   $("go-developer").addEventListener("click", () => show("developer"));
   $("stotra-smaller").addEventListener("click", () => stepStotraSize(-1));
